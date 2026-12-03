@@ -160,12 +160,37 @@ footer{margin-top:36px;padding-top:14px;border-top:1px solid var(--line);font-si
 }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 
-/* Ghi đè nhẹ cho khớp bảng màu của site Trúc Chí Lập Thân */
-:root{--bg:#f5f2ea;--surface:#faf9f5;--line:#e3ded2;--soft:#f0ece1}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){--bg:#171814;--surface:#1f201b;--line:#2e2d27;--soft:#232420}
+
+/* Handbook identity, aligned with the main site. */
+:root {
+ --bg:#f5f2ea; --surface:#faf9f5; --fg:#242720; --muted:#6b6a63; --line:#dcd8ce; --soft:#ede9df;
+ --navy:#5a6851; --navy-soft:#e3e8da; --focus:#5a6851;
+ --d1:#5a6851; --d1s:#e3e8da; --d2:#805c24; --d2s:#f1e7d2; --d3:#3f684e; --d3s:#e2ebdf;
+ --d4:#705b78; --d4s:#eee5ef; --d5:#8c302b; --d5s:#f3e3dd; --d6:#4f6571; --d6s:#e1e9eb;
+ --serif:var(--font-heading,Georgia,serif); --sans:var(--font-body,system-ui,sans-serif);
 }
-:root[data-theme="dark"]{--bg:#171814;--surface:#1f201b;--line:#2e2d27;--soft:#232420}
+@media (prefers-color-scheme:dark) {
+ :root:not([data-theme="light"]) {
+ --bg:#171814; --surface:#1f201b; --fg:#e6e3da; --muted:#a6a49b; --line:#36372f; --soft:#25261f;
+ --navy:#a9b99b; --navy-soft:#303a2b; --focus:#a9b99b;
+ --d1:#a9b99b; --d1s:#303a2b; --d2:#e0b25c; --d2s:#33290f; --d3:#a3c6a6; --d3s:#26382b;
+ --d4:#c8b2d2; --d4s:#352b3b; --d5:#d98a80; --d5s:#3a2522; --d6:#a8c2ce; --d6s:#29363d;
+ }
+}
+:root[data-theme="dark"] {
+ --bg:#171814; --surface:#1f201b; --fg:#e6e3da; --muted:#a6a49b; --line:#36372f; --soft:#25261f;
+ --navy:#a9b99b; --navy-soft:#303a2b; --focus:#a9b99b;
+ --d1:#a9b99b; --d1s:#303a2b; --d2:#e0b25c; --d2s:#33290f; --d3:#a3c6a6; --d3s:#26382b;
+ --d4:#c8b2d2; --d4s:#352b3b; --d5:#d98a80; --d5s:#3a2522; --d6:#a8c2ce; --d6s:#29363d;
+}
+body{font-size:16px;line-height:1.7}
+h1,h2,h3{font-weight:400}
+.handbook-brand{display:flex;align-items:center;gap:16px}
+.handbook-brand img{flex:none;width:64px;height:64px}
+.eyebrow{color:var(--navy)}
+header.top h1{font-size:clamp(1.65rem,3vw,2.5rem)}
 .st-home{max-width:1180px;margin:0 auto;padding-top:16px}
-.st-home a{color:var(--muted);text-decoration:none;font-size:13px}
-.st-home a:hover{color:var(--navy)}
+.st-home a{color:var(--navy);text-decoration:none;font-size:14px}
+.st-home a:hover{text-decoration:underline}
+::selection{background:#c7b99f;color:#1e201b}
+@media(max-width:480px){.handbook-brand{gap:10px}.handbook-brand img{width:48px;height:48px}.cards,.tiers,.finder,.loops{grid-template-columns:minmax(0,1fr)}}
