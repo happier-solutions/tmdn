@@ -89,6 +89,7 @@ form.card{border-color:var(--gold)}
 h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:400}h1{font-size:clamp(32px,5vw,48px)}.card,.chip,.btn,input,select,textarea,.gates,.stop,.intent,.tag,.opt,.empty{border-radius:0}.chip.p.on,.btn.r,.stop{background:#8c302b;color:#fff}.trap b{color:light-dark(#8c302b,#ed9c91)}.home-link{display:inline-block;color:var(--sup);font-size:14px;margin-bottom:20px;text-decoration:none}.home-link:hover{text-decoration:underline}.brand-line{display:flex;align-items:center;gap:14px}.brand-mark{width:48px;height:48px;flex:none;color:light-dark(#8c302b,#d98a80)}.eyebrow{font-size:12px;color:var(--sup);letter-spacing:.08em;text-transform:uppercase;font-weight:600}.gates b{color:var(--gold)}.stop dt{opacity:1}.say{font-weight:600}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<link rel="stylesheet" href="/ban-do-giao-tiep/wqi/style.css">
 </head>
 <body>
 <script>try{const s=localStorage.getItem('color-scheme');if(s==='light'||s==='dark')document.documentElement.dataset.theme=s}catch(e){}</script>
@@ -98,7 +99,7 @@ h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:400}h1{font-size:clamp
 <nav id="nav">
 <a href="#tra-cuu" data-v="tra-cuu">Tra cứu</a>
 <a href="#tinh-huong-kho" data-v="tinh-huong-kho">Tình huống khó</a>
-<a href="#cau-hoi" data-v="cau-hoi">Câu hỏi</a>
+<a href="#cau-hoi" data-v="cau-hoi">Câu hỏi · WQI</a>
 <a href="#phan-ung" data-v="phan-ung">5 kiểu phản ứng</a>
 <a href="#nen-tang" data-v="nen-tang">Nền tảng</a>
 <a href="#nhat-ky" data-v="nhat-ky">Nhật ký</a>
@@ -128,7 +129,7 @@ h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:400}h1{font-size:clamp
 <div id="dilF"></div>
 <div id="dil"></div>
 </section>
-<section id="cau-hoi">
+<section id="cau-hoi"><div id="wqi"><h2>Nghệ thuật đặt câu hỏi công sở · WQI</h2><p class="sub">Từ trợ lý CEO đến lãnh đạo điều hành: hỏi để hiểu ý đồ, tạo đồng thuận, bảo đảm thực thi và xây dựng quan hệ đối ngoại.</p><p>L1 – Phù hợp · L2 – Phụ thuộc bối cảnh · L3 – Rủi ro cao · L4 – Không sử dụng trong bối cảnh nêu rõ. Phân biệt pháp lý, quy định nội bộ, bảo mật và phép ứng xử; không coi mọi câu hỏi nhạy cảm là trái luật.</p><h3>Kho câu hỏi và ma trận đối tượng</h3><input id="wqi-search" type="search" placeholder="Tìm câu hỏi, mục đích, cách diễn đạt..." aria-label="Tìm câu hỏi"><div class="wqi-controls"><label>Đối tượng<select id="wqi-aud"></select></label><label>Chủ đề<select id="wqi-cat"></select></label><label>Rủi ro<select id="wqi-risk"></select></label></div><p id="wqi-count" aria-live="polite"></p><div id="wqi-results"></div><h3 class="sec">Phân tích rủi ro</h3><textarea id="wqi-input" rows="3" placeholder="Nhập câu hỏi cần đánh giá" aria-label="Câu hỏi cần đánh giá"></textarea><div class="wqi-controls"><label>Đối tượng<select id="wqi-target"></select></label><label>Bối cảnh<select id="wqi-context"><option value="private">Trao đổi riêng</option><option value="public">Cuộc họp tập thể</option><option value="chat">Tin nhắn</option><option value="official">Làm việc chính thức</option></select></label></div><button id="wqi-analyze" type="button">Đánh giá</button><p id="wqi-answer" aria-live="polite"></p><h3 class="sec">Phòng thực hành</h3><p id="wqi-case"></p><textarea id="wqi-rewrite" rows="3" placeholder="Viết lại câu hỏi theo cách chuyên nghiệp" aria-label="Cách hỏi của bạn"></textarea><button id="wqi-reveal" type="button">Xem gợi ý</button><button id="wqi-next" type="button">Tình huống tiếp theo</button><p id="wqi-feedback" aria-live="polite"></p><h3 class="sec">Nguyên tắc nền tảng</h3><p>Hỏi lên để hiểu ý đồ và phản biện bằng dữ kiện; hỏi ngang để tạo đồng thuận; hỏi xuống để phát triển năng lực. Khi đối ngoại, xác minh thẩm quyền, nghi thức, nghĩa vụ bảo mật và giới hạn cam kết. Không suy đoán ý đồ cá nhân hoặc dùng quyền lực để ép cung cấp thông tin.</p></div><hr><h2>Thư viện câu hỏi nền tảng</h2>
 <h2>Ngân hàng câu hỏi</h2>
 <p class="sub">Một câu hỏi đúng thường mạnh hơn mười câu khẳng định. Chọn theo mục đích.</p>
 <div class="cols" id="qs"></div>
@@ -458,5 +459,7 @@ $('#fd').value=today();
 chips();res();all();view();
 }
 </script>
+<script src="/ban-do-giao-tiep/wqi/questions.js"></script>
+<script src="/ban-do-giao-tiep/wqi/ui.js"></script>
 </body>
 </html>
