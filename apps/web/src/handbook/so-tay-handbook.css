@@ -225,9 +225,7 @@ header.top h1{font-size:clamp(1.65rem,3vw,2.5rem)}
 :root{--d1:#24558a;--d1s:#e1ebfa;--d2:#9a5b13;--d2s:#f8e9d1;--d3:#26734d;--d3s:#dcefe3;--d4:#67419a;--d4s:#eee3fa;--d5:#a13d39;--d5s:#f8e1df;--d6:#176d78;--d6s:#d9eef0;--active-ink:#fff}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--d1:#83b9fa;--d1s:#24384f;--d2:#f4bb65;--d2s:#453218;--d3:#79d5a2;--d3s:#203c2c;--d4:#c7a2f5;--d4s:#38294d;--d5:#ff9992;--d5s:#482a28;--d6:#78d7e0;--d6s:#203d42;--active-ink:#171814}}
 :root[data-theme="dark"]{--d1:#83b9fa;--d1s:#24384f;--d2:#f4bb65;--d2s:#453218;--d3:#79d5a2;--d3s:#203c2c;--d4:#c7a2f5;--d4s:#38294d;--d5:#ff9992;--d5s:#482a28;--d6:#78d7e0;--d6s:#203d42;--active-ink:#171814}
-.dot{width:12px;height:12px;min-width:12px;box-shadow:0 0 0 1px var(--surface),0 0 0 2px currentColor}
-.row .dot{width:13px;height:13px;min-width:13px}
-.chip{gap:9px;font-weight:600}
+.chip{font-weight:600}
 .tag-d1{background:#24558a;color:#fff;font-weight:600;border:1px solid #24558a} .chip:has(.dot[style*="--d1"]){border-color:var(--d1)} .chip:has(.dot[style*="--d1"]):hover{background:var(--d1s);color:var(--d1)}
 .tag-d2{background:#9a5b13;color:#fff;font-weight:600;border:1px solid #9a5b13} .chip:has(.dot[style*="--d2"]){border-color:var(--d2)} .chip:has(.dot[style*="--d2"]):hover{background:var(--d2s);color:var(--d2)}
 .tag-d3{background:#26734d;color:#fff;font-weight:600;border:1px solid #26734d} .chip:has(.dot[style*="--d3"]){border-color:var(--d3)} .chip:has(.dot[style*="--d3"]):hover{background:var(--d3s);color:var(--d3)}
@@ -235,7 +233,6 @@ header.top h1{font-size:clamp(1.65rem,3vw,2.5rem)}
 .tag-d5{background:#a13d39;color:#fff;font-weight:600;border:1px solid #a13d39} .chip:has(.dot[style*="--d5"]){border-color:var(--d5)} .chip:has(.dot[style*="--d5"]):hover{background:var(--d5s);color:var(--d5)}
 .tag-d6{background:#176d78;color:#fff;font-weight:600;border:1px solid #176d78} .chip:has(.dot[style*="--d6"]){border-color:var(--d6)} .chip:has(.dot[style*="--d6"]):hover{background:var(--d6s);color:var(--d6)}
 .chip[aria-pressed="true"],.seg button[aria-pressed="true"]{background:var(--navy);color:var(--active-ink);font-weight:700}
-.chip[aria-pressed="true"] .dot{box-shadow:0 0 0 2px var(--active-ink)}
 nav.tabs button[aria-selected="true"]{background:var(--navy-soft);border-bottom-width:4px;font-weight:700}
 .row[aria-current="true"]{box-shadow:inset 4px 0 var(--navy)}
 .row .nm{font-weight:600}
