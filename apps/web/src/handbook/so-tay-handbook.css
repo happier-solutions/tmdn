@@ -194,3 +194,29 @@ header.top h1{font-size:clamp(1.65rem,3vw,2.5rem)}
 .st-home a:hover{text-decoration:underline}
 ::selection{background:#c7b99f;color:#1e201b}
 @media(max-width:480px){.handbook-brand{gap:10px}.handbook-brand img{width:48px;height:48px}.cards,.tiers,.finder,.loops{grid-template-columns:minmax(0,1fr)}}
+
+/* Roadmap: saturated accents, readable labels, independent of paper theme. */
+#view .ratio{height:auto;min-height:52px;border:0;gap:3px;border-radius:8px}
+#view .ratio div{color:#fff;font-weight:600;padding:8px 5px;line-height:1.35}
+#view .ratio .r1{background:#24558a}
+#view .ratio .r2{background:#67419a}
+#view .ratio .r3{background:#26734d}
+#view .ratio .r4{background:#9a5b13}
+#view .cards>.card:nth-child(1){--road:#24558a}
+#view .cards>.card:nth-child(2){--road:#9a5b13}
+#view .cards>.card:nth-child(3){--road:#26734d}
+#view .cards>.card:nth-child(4){--road:#67419a}
+#view .cards>.card:nth-child(5){--road:#a13d39}
+#view .cards>.card:nth-child(6){--road:#176d78}
+#view .tiers>.card:nth-child(1){--road:#26734d}
+#view .tiers>.card:nth-child(2){--road:#24558a}
+#view .tiers>.card:nth-child(3){--road:#67419a}
+#view:has(.ratio) :is(.cards,.tiers)>.card{border:1px solid var(--line);border-top:5px solid var(--road);background:var(--surface);box-shadow:0 2px 8px #0000000d}
+#view:has(.ratio) .cards .m{display:inline-block;background:var(--road);color:#fff;padding:4px 10px;border-radius:4px;font-weight:600;margin-bottom:8px}
+#view:has(.ratio) .tiers h3{background:var(--road);color:#fff;padding:8px 10px;border-radius:4px;margin-bottom:10px}
+#view:has(.ratio) .cards dt{font-weight:600;color:var(--fg)}
+#view:has(.ratio) .cards dt:nth-of-type(4),#view:has(.ratio) .cards dd:nth-of-type(4){background:var(--soft);border-radius:4px;padding:5px 7px}
+#view:has(.ratio) .card .chip{border-color:var(--road);border-width:1.5px}
+#view:has(.ratio) .card .chip:hover{background:var(--road);color:#fff}
+#view:has(.ratio) .sess li::marker{font-weight:700;color:var(--navy)}
+@media(max-width:600px){#view .ratio{display:grid;grid-template-columns:1fr 1fr}#view .ratio div{min-height:44px}}
