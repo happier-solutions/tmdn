@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bản đồ giao tiếp · Tư Mã Đại Nhân</title>
+<link rel="canonical" href="https://tumadainhan.com/ban-do-giao-tiep/">
+<meta name="description" content="Bản tra cứu tình huống giao tiếp, năm cửa lời nói và nhật ký cá nhân.">
+<link rel="icon" href="/sprig.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Newsreader:wght@400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, personal, practical — a pocket field guide used seconds before speaking
+   IDEA: a traffic-signal card: pick who + your state, pass the 5 gates, get the stop rule and the right words
+   PICTURE: the working lookup itself — gates strip, chips, red stop card, situation cards
+   COLOUR and TYPE: white / deep ink, signal red for stop rules, slate blue for words to say; Be Vietnam Pro
+   LAYOUT: controls column + results; stacks under 860px and scrolls to results after a pick */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf8,#121317);--ink:light-dark(#16181d,#ecebe8);--mut:light-dark(#5d6170,#a3a6b0);--line:light-dark(#e4e2dd,#2a2d35);--card:light-dark(#fff,#1a1c22);--acc:light-dark(#c8392f,#ff6b5f);--sup:light-dark(#2f5d8a,#86b6e6);--soft:light-dark(#f3f1ec,#20232a);--gold:light-dark(#8a6a1f,#e0c072)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+header{padding:22px max(4vw,16px) 0;max-width:1240px;margin:auto}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.05;margin:0 0 4px;font-weight:800;text-wrap:balance}
+.sub{color:var(--mut);margin:0 0 14px;font-size:15px}
+nav{display:flex;gap:2px;overflow-x:auto;border-bottom:1px solid var(--line);scrollbar-width:none}
+nav a{flex:none;padding:10px 12px;color:var(--mut);text-decoration:none;font-weight:500;border-bottom:3px solid transparent;min-height:44px;display:flex;align-items:center;white-space:nowrap}
+nav a.on{color:var(--ink);border-color:var(--acc)}
+main{max-width:1240px;margin:auto;padding:18px max(4vw,16px) 60px}
+section{display:none}section.on{display:block}
+.grid{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr);gap:18px}}
+.ctl{position:sticky;top:12px}@media(max-width:860px){.ctl{position:static}}
+h2{font-size:22px;line-height:1.2;margin:0 0 10px}
+h3{font-size:17px;margin:0 0 6px;line-height:1.3}
+.lab{font-size:13px;color:var(--mut);font-weight:500;margin:14px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 13px;font:inherit;font-size:14px;cursor:pointer;min-height:40px}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip.p.on{background:var(--acc);border-color:var(--acc);color:#fff}
+input,select,textarea{font:inherit;font-size:16px;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+textarea{min-height:64px;resize:vertical}
+:focus-visible{outline:3px solid var(--sup);outline-offset:2px}
+.btn{font:inherit;font-weight:700;border:0;border-radius:10px;padding:11px 16px;min-height:44px;cursor:pointer;background:var(--ink);color:var(--bg)}
+.btn.g{background:var(--soft);color:var(--ink)}.btn.r{background:var(--acc);color:#fff}.btn.s{padding:8px 12px;min-height:38px;font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px}
+.gates{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:18px}
+.gates div{background:var(--card);padding:10px 12px}
+.gates b{display:block;color:var(--gold);font-size:14px}.gates span{font-size:13px;color:var(--mut);line-height:1.4;display:block}
+@media(max-width:760px){.gates{grid-template-columns:repeat(2,minmax(0,1fr))}.gates div:first-child{grid-column:1/-1}.gates span{display:none}}
+.stop{background:var(--acc);color:#fff;border-radius:14px;padding:18px 20px;margin-bottom:14px}
+.stop h3{font-size:19px}.stop dl{display:grid;grid-template-columns:8em 1fr;gap:4px 12px;margin:8px 0 0}
+.stop dt{opacity:.85;font-size:14px}.stop dd{margin:0;font-weight:500}
+.goal{border-left:4px solid var(--sup);padding:4px 0 4px 14px;margin:0 0 12px}
+.trap{font-size:15px;margin:6px 0}.trap b{color:var(--acc)}
+.sit dl,.dl{display:grid;grid-template-columns:8em 1fr;gap:5px 12px;margin:8px 0 0;font-size:15px}
+.sit dt,.dl dt{color:var(--mut)}.sit dd,.dl dd{margin:0}
+.intent{background:var(--soft);border-radius:8px;padding:6px 10px;font-size:15px;margin:6px 0 2px}
+.intent b{color:var(--gold);font-weight:700}
+.say{font-weight:500;color:var(--sup)}
+.tag{display:inline-block;font-size:12px;background:var(--soft);border-radius:6px;padding:2px 8px;color:var(--mut);margin-left:6px;vertical-align:2px;font-weight:500}
+.cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:500}
+.hm td,.hm th{text-align:center}.hm td:first-child,.hm th:first-child{text-align:left}
+.hm td.n{font-weight:700;border-radius:6px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.empty{color:var(--mut);padding:24px;text-align:center;border:1px dashed var(--line);border-radius:14px}
+.log .card{font-size:15px}.meta{color:var(--mut);font-size:13px}
+.x{background:none;border:0;color:var(--mut);cursor:pointer;font:inherit;font-size:13px;text-decoration:underline;min-height:32px;padding:0 6px 0 0}
+.big{font-size:clamp(34px,6vw,52px);font-weight:800;line-height:1}
+.note{font-size:13px;color:var(--mut)}
+.scroll{overflow-x:auto}
+.mine li{margin:4px 0}.mine ul{margin:6px 0;padding-left:20px}
+.add{display:flex;gap:8px;margin-top:6px}.add input{flex:1}
+.opt{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:6px 0;font-size:15px}
+.opt.best{border-color:var(--sup);background:color-mix(in srgb,var(--sup) 8%,transparent)}
+.ql{margin:8px 0 0;padding-left:20px}.ql li{margin:5px 0}
+details.card summary{cursor:pointer;font-weight:700;font-size:17px;list-style:none;min-height:28px}
+details.card summary::after{content:"+";float:right;color:var(--mut)}details.card[open] summary::after{content:"–"}
+h2.sec{margin-top:30px}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}@media(max-width:600px){.row3{grid-template-columns:minmax(0,1fr)}}
+.tag.my{background:color-mix(in srgb,var(--gold) 18%,transparent);color:var(--gold)}
+form.card{border-color:var(--gold)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.stop dl,.sit dl,.dl{grid-template-columns:1fr;gap:0 0}.sit dt,.dl dt,.stop dt{margin-top:6px;font-size:13px}}
+@media(prefers-reduced-motion:no-preference){.stop{animation:in .25s ease-out}@keyframes in{from{opacity:.4;transform:translateY(-4px)}}}
+:root{--bg:light-dark(#f5f2ea,#171814);--ink:light-dark(#242720,#e6e3da);--mut:light-dark(#6b6a63,#a6a49b);--line:light-dark(#dcd8ce,#36372f);--card:light-dark(#faf9f5,#1f201b);--acc:light-dark(#8c302b,#a84238);--sup:light-dark(#3f6549,#b3d0a5);--soft:light-dark(#ede9df,#25261f);--gold:light-dark(#795719,#e0c072)}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:400}h1{font-size:clamp(32px,5vw,48px)}.card,.chip,.btn,input,select,textarea,.gates,.stop,.intent,.tag,.opt,.empty{border-radius:0}.chip.p.on,.btn.r,.stop{background:#8c302b;color:#fff}.trap b{color:light-dark(#8c302b,#ed9c91)}.home-link{display:inline-block;color:var(--sup);font-size:14px;margin-bottom:20px;text-decoration:none}.home-link:hover{text-decoration:underline}.brand-line{display:flex;align-items:center;gap:14px}.brand-mark{width:48px;height:48px;flex:none;color:light-dark(#8c302b,#d98a80)}.eyebrow{font-size:12px;color:var(--sup);letter-spacing:.08em;text-transform:uppercase;font-weight:600}.gates b{color:var(--gold)}.stop dt{opacity:1}.say{font-weight:600}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<script>try{const s=localStorage.getItem('color-scheme');if(s==='light'||s==='dark')document.documentElement.dataset.theme=s}catch(e){}</script>
+<header>
+<a class="home-link" href="/">← Về trang chủ Trúc Chí Lập Thân</a><div class="brand-line"><svg class="brand-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="1" y="1" width="46" height="46" stroke="currentColor" stroke-width="2"/><path d="M8 12h23v15H19l-6 6v-6H8zM23 31h10l6 6V19h-5" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M13 18h13M13 22h9" stroke="currentColor" stroke-width="2"/></svg><div><div class="eyebrow">Tư Mã Đại Nhân · Bản tra cứu thực hành</div><h1>Bản đồ giao tiếp</h1></div></div>
+<p class="sub">Chọn người, chọn trạng thái của bạn, qua 5 cửa của lời nói → câu nói vừa thật, vừa có lợi, vừa từ tâm.</p>
+<nav id="nav">
+<a href="#tra-cuu" data-v="tra-cuu">Tra cứu</a>
+<a href="#tinh-huong-kho" data-v="tinh-huong-kho">Tình huống khó</a>
+<a href="#cau-hoi" data-v="cau-hoi">Câu hỏi</a>
+<a href="#phan-ung" data-v="phan-ung">5 kiểu phản ứng</a>
+<a href="#nen-tang" data-v="nen-tang">Nền tảng</a>
+<a href="#nhat-ky" data-v="nhat-ky">Nhật ký</a>
+<a href="#tong-ket" data-v="tong-ket">Tổng kết</a>
+</nav>
+</header>
+<main>
+<section id="tra-cuu">
+<div class="gates" id="gates"></div>
+<div class="grid">
+<div class="ctl">
+<div class="lab">1. Bạn sắp nói chuyện với ai?</div>
+<div class="chips" id="cTier"></div>
+<div class="lab">2. Bạn đang ở trạng thái nào?</div>
+<div class="chips" id="cPat"></div>
+<div class="lab">3. Tìm tình huống</div>
+<input id="q" type="search" placeholder="vd: bất đồng, xin lỗi, vay tiền…" autocomplete="off">
+<p style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn r" id="toLog">Ghi sự cố vừa xảy ra</button><button class="btn g" id="addSit">+ Thêm tình huống</button></p>
+</div>
+<div id="res"></div>
+</div>
+</section>
+<section id="tinh-huong-kho">
+<h2>Tình huống khó</h2>
+<p class="sub">Thế khó nhiều bên. Cách phân tích: các bên và lợi ích thật → điểm chung → 3 phương án → cách nào giữ được cả sự thật lẫn quan hệ.</p>
+<p><button class="btn g" id="addDil">+ Thêm tình huống khó</button></p>
+<div id="dilF"></div>
+<div id="dil"></div>
+</section>
+<section id="cau-hoi">
+<h2>Ngân hàng câu hỏi</h2>
+<p class="sub">Một câu hỏi đúng thường mạnh hơn mười câu khẳng định. Chọn theo mục đích.</p>
+<div class="cols" id="qs"></div>
+<h2 class="sec">Câu hỏi cần tránh</h2>
+<table class="stack"><thead><tr><th>Tránh</th><th>Thay bằng</th></tr></thead><tbody id="qav"></tbody></table>
+</section>
+<section id="phan-ung"><h2>5 kiểu phản ứng của tôi</h2><p class="sub">Quy tắc dừng giúp kìm lại lúc đó. Nhu cầu gốc và góc nhìn chuyển hóa giúp sửa từ bên trong. Mỗi tuần chỉ tập trung 1 kiểu.</p><div class="cols" id="pats"></div></section>
+<section id="nen-tang">
+<h2>5 cửa của lời nói</h2>
+<p class="sub">Theo Kinh Lời nói (Tăng Chi Bộ kinh 5.198): lời nói tốt là lời đúng thời, đúng sự thật, nhẹ nhàng, có lợi ích và nói với tâm từ.</p>
+<table class="stack"><thead><tr><th>Cửa</th><th>Tự hỏi</th><th>Nếu không qua</th></tr></thead><tbody id="gatesT"></tbody></table>
+<h2 class="sec">Luật ngầm trong giao tiếp ở Việt Nam</h2>
+<p class="sub">Nội dung đúng nhưng sai luật ngầm thì người nghe phản ứng với cách nói, không phải với nội dung. Đây là khái quát; thực tế khác theo vùng miền, thế hệ và tổ chức.</p>
+<table class="stack"><thead><tr><th>Luật ngầm</th><th>Ý nghĩa</th><th>Cách áp dụng</th></tr></thead><tbody id="laws"></tbody></table>
+<h2 class="sec">Phi ngôn ngữ</h2>
+<table class="stack"><thead><tr><th>Yếu tố</th><th>Nên</th><th>Tránh</th></tr></thead><tbody id="nv"></tbody></table>
+<h2 class="sec">Nguyên tắc theo tầng</h2>
+<table class="stack"><thead><tr><th>Tầng</th><th>Mục tiêu</th><th>Chi phí 1 câu sai</th><th>Cách sửa sai</th></tr></thead><tbody id="tiersT"></tbody></table>
+<p class="note">Càng thân thì nói sai càng đau, nhưng cũng dễ sửa hơn: ưu tiên sửa nhanh. Càng xa thì càng khó gỡ: ưu tiên không nói sai ngay từ đầu.</p>
+</section>
+<section id="nhat-ky">
+<div class="grid">
+<form id="f" class="card" style="margin:0">
+<h2>Ghi sự cố</h2>
+<div class="lab">Ngày</div><input type="date" id="fd" required>
+<div class="lab">Với ai (tầng)</div><select id="ft"></select>
+<div class="lab">Kiểu phản ứng</div><select id="fp"></select>
+<div class="lab">Tình huống</div><input id="fs" placeholder="vd: báo thành công">
+<div class="lab">Đã nói / làm</div><textarea id="fw"></textarea>
+<div class="lab">Tác động</div><textarea id="fi"></textarea>
+<div class="lab">Lẽ ra nên</div><textarea id="fsh"></textarea>
+<div class="lab">Bài học / quy tắc sửa</div><textarea id="fl"></textarea>
+<p class="note">Ghi sự việc, không ghi lời tự phán xét.</p>
+<button class="btn" type="submit">Lưu</button>
+</form>
+<div class="log"><h2>Đã ghi <span id="cnt" class="tag">0</span></h2><p id="lmsg" class="note"></p><div id="list"></div></div>
+</div>
+</section>
+<section id="tong-ket">
+<h2>Tổng kết</h2>
+<div class="row" style="margin-bottom:18px">
+<div class="card"><div class="note">7 ngày qua</div><div class="big" id="k7">0</div><div class="note">sự cố</div></div>
+<div class="card"><div class="note">Xử lý tốt</div><div class="big" id="kOk">0</div><div class="note">lần</div></div>
+<div class="card"><div class="note">Trọng tâm tuần tới</div><div id="focus" style="font-weight:700;font-size:18px;margin-top:6px">Cần ít nhất 3 sự cố</div></div>
+</div>
+<h3>Kiểu phản ứng × Tầng</h3>
+<div class="scroll"><table class="hm" id="hm"></table></div>
+<h3 style="margin-top:26px">Sao lưu dữ liệu</h3>
+<p class="note">Nhật ký, quy tắc, ghi chú và các tình huống bạn tự thêm chỉ lưu trong trình duyệt này. Sao chép định kỳ để giữ an toàn hoặc chuyển sang máy khác.</p>
+<p><button class="btn g" id="cpJ">Sao chép bản sao lưu</button> <button class="btn g" id="cpC">Sao chép nhật ký (CSV)</button></p>
+<textarea id="io" placeholder="Dán bản sao lưu vào đây rồi bấm Nhập"></textarea>
+<p><button class="btn" id="imp">Nhập</button> <span id="msg" class="note"></span></p>
+</section>
+</main>
+<script>
+// Bản đồ Giao tiếp — dữ liệu nội dung v2
+// Tình huống: [tên, ý định tốt nhất, họ kỳ vọng, khi nào, nói thế nào, nếu họ phản ứng xấu, tránh]
+window.D={
+GATES:[
+['Đúng thời','Người nghe có sẵn sàng tiếp nhận lúc này không?','Chưa → hẹn lúc khác.'],
+['Đúng sự thật','Điều này có thật không, mình đã kiểm chứng chưa?','Chưa chắc → hỏi thay vì khẳng định.'],
+['Nhẹ nhàng','Lời lẽ, giọng điệu có mềm mỏng không?','Gắt → hạ giọng, đổi từ.'],
+['Có lợi ích','Nói ra có giúp gì cho người nghe hoặc cho việc chung không?','Không → im lặng.'],
+['Với tâm từ','Mình nói vì muốn tốt, hay vì hơn thua, hả giận?','Vì hơn thua → chưa nói.']],
+P:[
+{id:'hp',n:'Hưng phấn quá mức',t:'Vừa làm được việc hay, được khen',s:'Nói nhanh, ngắt lời, nhảy chủ đề, cười to',r:'Chờ 10 phút trước khi kể; nói 3 câu thì hỏi lại; hạ tốc độ nói',a:'“Tóm lại 1 câu là… Còn anh/em thấy sao?”',need:'Được công nhận, được chia sẻ niềm vui',h:'Ghi thành tích vào nhật ký trước. Chọn sẵn 1 người để chia sẻ, đúng lúc. Tự công nhận mình trước khi chờ người khác công nhận',v:'Phật giáo: niềm vui cũng vô thường. Đón nhận nó, rồi để nó trôi, không bám vào. Thành công thật vẫn còn đó dù không ai vỗ tay.'},
+{id:'ad',n:'Áp đặt tiêu chuẩn',t:'Người khác làm khác cách mình',s:'“Sao không…”, “Đáng lẽ phải…”',r:'Hỏi: đây là việc của ai, tiêu chuẩn của ai?',a:'“Em/anh định làm theo hướng nào?”',need:'Sự an tâm rằng việc sẽ ổn, chất lượng được giữ',h:'Thống nhất tiêu chuẩn kết quả từ trước. Đo kết quả, không đo cách làm',v:'Đạo giáo, vô vi: người dẫn dắt giỏi để mọi người tự làm, và khi xong họ nói “chúng tôi tự làm được”. Mỗi người có con đường riêng.'},
+{id:'nc',n:'Nhạy cảm bị xem nhẹ',t:'Bị ngắt lời, không được trả lời, không được ghi nhận',s:'Nóng mặt, muốn chứng minh, muốn đáp trả',r:'Tách sự việc và cách mình diễn giải; nghĩ ra 2 lý do trung tính',a:'“Mình xác nhận lại: ý anh/chị là…?”',need:'Được tôn trọng, được thấy giá trị của mình',h:'Tự xác định giá trị bằng tiêu chuẩn của mình. Nói rõ nhu cầu thay vì chờ người khác đoán',v:'Marcus Aurelius: không phải sự việc làm ta tổn thương, mà là phán đoán của ta về nó. Bỏ phán đoán “mình bị coi thường” thì tổn thương cũng giảm.'},
+{id:'ks',n:'Kiểm soát ngoài phạm vi',t:'Kết quả phụ thuộc vào người khác',s:'Lo lắng, hỏi dồn, muốn làm thay',r:'Phân loại: kiểm soát được / ảnh hưởng được / buông',a:'“Anh/em cần mình hỗ trợ gì không?”',need:'Cảm giác an toàn, chắc chắn',h:'Chuẩn bị kỹ phần của mình, có phương án dự phòng, rồi buông phần còn lại',v:'Epictetus: chỉ ý nghĩ, lựa chọn và hành động của mình là thuộc về mình. Mọi thứ khác chỉ có thể ảnh hưởng, không thể nắm giữ.'},
+{id:'kb',n:'Ngưỡng chịu khác biệt thấp',t:'Quan điểm, tính cách, nhịp độ khác mình',s:'Khó chịu, muốn sửa người kia ngay',r:'Trước khi phản bác, tìm 1 lý do hợp lý cho cách của họ',a:'“Điều gì khiến anh/chị chọn cách đó?”',need:'Trật tự, dễ đoán, cảm giác mình đúng',h:'Tò mò thay vì phán xét. Mỗi tuần học 1 điều từ một người khác mình',v:'Phật giáo, duyên khởi: mỗi người là kết quả của hoàn cảnh riêng. Hiểu được thì thương được.'}],
+T:[
+{id:'vo',n:'Vợ / người yêu',g:'Giữ kết nối: cô ấy thấy an toàn, được lắng nghe, được tôn trọng. Không mang cách giao tiếp với CEO về nhà.',tr:[['hp','Về nhà kể thành tích liên tục, không hỏi về ngày của vợ → kể 2 phút rồi hỏi lại.'],['ad','Chuyện nhà cửa, cách dạy con → việc chung thì tiêu chuẩn cũng phải thống nhất chung.'],['nc','Cô ấy không hào hứng với thành tích của bạn → nói thẳng nhu cầu: “Anh vui chuyện này, em nghe anh kể 5 phút nhé.”']],s:[
+['Vợ kể chuyện, than phiền','Cô ấy nhẹ lòng và thấy có chồng bên cạnh','Được nghe và được đứng về phía cô ấy','Ngay lúc đó, cất điện thoại','“Vậy em mệt lắm. Rồi sao nữa?” Chỉ hỏi “Em cần anh nghe hay góp ý?” khi cô ấy đã kể xong','Cô ấy nói “anh chẳng hiểu gì” → “Ừ, anh chưa hiểu hết. Em kể thêm anh nghe.”','Phân tích đúng sai; “Em cũng có lỗi”'],
+['Vợ bực chuyện việc nhà','Gánh nặng được chia đều, cô ấy thấy được trân trọng','Được thấy công sức, được chia sẻ','Ngay, bằng hành động trước lời nói','“Em làm nhiều quá. Anh nhận việc X từ nay nhé.”','Cô ấy nhắc lại chuyện cũ → không cãi chuyện cũ: “Anh nghe. Từ hôm nay anh làm X.”','So sánh “anh cũng bận”; giải thích'],
+['Bất đồng về chi tiêu, việc lớn','Một quyết định chung mà cả hai cùng đứng sau','Được bàn như người ngang hàng','Hẹn trước, lúc cả hai thoải mái, không tối muộn','“Mình cùng xem mục tiêu chung là gì, rồi chọn cách.”','Căng thẳng → “Mình tạm dừng, mai bàn tiếp lúc thoải mái hơn nhé.”','Quyết trước rồi mới thông báo'],
+['Về muộn, quên việc đã hẹn','Cô ấy yên tâm; giữ chữ tín trong nhà','Được báo trước, được xin lỗi','Báo trước ít nhất 1 giờ','“Anh xin lỗi, anh về trễ vì X, khoảng Y giờ anh về.”','Cô ấy giận → nhận lỗi, không biện minh, bù bằng một việc cụ thể','Im lặng; viện cớ công việc quan trọng hơn'],
+['Anh mệt, vợ cần nói chuyện','Giữ kết nối mà không cạn sức','Không bị gạt đi','Ngay lúc đó, hẹn cụ thể','“Anh đang cạn sức, cho anh 30 phút tắm rửa rồi mình nói kỹ nhé.”','Cô ấy thấy bị gạt → “Chuyện của em quan trọng, anh muốn nghe lúc đủ tỉnh.”','“Để sau” rồi quên luôn'],
+['Vừa cãi nhau','Sửa chữa quan hệ, không phải thắng','Hạ nhiệt, rồi được xin lỗi thật lòng','Sau 20–30 phút, trong ngày','“Anh xin lỗi vì đã nói X. Anh hiểu em thấy Y.”','Cô ấy chưa nguôi → “Anh hiểu em cần thêm thời gian. Anh vẫn ở đây.”','“Anh xin lỗi nhưng…”; để qua đêm'],
+['Anh vừa có thành tích','Cùng vui mà không lấn át cô ấy','Cùng vui, nhưng không bị lấn át','Sau khi đã hỏi về ngày của cô ấy','“Hôm nay anh vui chuyện X, kể em nghe 3 phút nhé.”','Cô ấy không hào hứng → không hờn; có thể cô ấy đang mệt','Kể cả buổi tối; hờn nếu cô ấy không hào hứng'],
+['Vợ góp ý, phê bình anh','Học được điều đúng; vợ thấy an toàn khi góp ý','Được nghe, không bị phản công','Ngay lúc đó','“Cảm ơn em đã nói. Anh nghĩ thêm và sửa.”','Góp ý gay gắt → “Ý em anh nhận. Em nói nhẹ hơn chút để anh tiếp thu tốt hơn nhé.”','Phản công “Em cũng vậy”'],
+['Anh muốn góp ý vợ','Cô ấy nhận được ý mà không thấy bị chê','Được nói riêng, nhẹ nhàng','Lúc cả hai thoải mái, không trước mặt con','“Anh có một mong muốn nhỏ: X. Em thấy sao?”','Cô ấy phật lòng → “Anh nói chưa khéo. Ý anh chỉ là X.”','So sánh với người khác; góp ý trước mặt người khác'],
+['Sinh nhật, kỷ niệm','Cô ấy thấy mình được nhớ đến','Được chuẩn bị, không qua loa','Chuẩn bị trước 1 tuần','“Hôm nay anh dành cả buổi tối cho em.”','Lỡ quên → xin lỗi ngay, không viện cớ, bù trong 48 giờ','Lời chúc vội; quà chọn qua loa']]},
+{id:'con',n:'Con',g:'Con thấy bố hiểu cảm xúc của con trước, rồi mới nghe được giới hạn. Con học từ cách bố cư xử nhiều hơn từ lời bố nói.',tr:[['ad','Đòi con đạt chuẩn của người lớn → hỏi: ở tuổi này, con làm được đến đâu là bình thường?'],['ks','Muốn quyết thay con mọi việc → để con tự quyết những việc mà cái giá của sai lầm còn nhỏ.'],['kb','Con có tính cách khác bố → đó là con người của con, không phải lỗi của con.']],s:[
+['Con khóc, ăn vạ','Con học được cách gọi tên và vượt qua cảm xúc','Được hiểu cảm xúc','Ngồi xuống ngang tầm mắt, giọng thấp','“Con bực vì không được X. Bố ở đây. Khóc xong mình nói chuyện.”','Con khóc to hơn → im lặng ở cạnh con, chờ con dịu lại','Quát; dọa; giảng giải lúc con đang khóc'],
+['Con không nghe lời','Con hiểu giới hạn và tự chọn trong giới hạn đó','Ranh giới rõ ràng, được chọn','Trước khi mâu thuẫn leo thang','“Con tắt máy bây giờ hay sau 5 phút?”','Con vẫn không làm → làm đúng điều đã nói, bình tĩnh, không quát','Ra lệnh rồi tranh giành thắng thua'],
+['Con điểm kém, làm hỏng việc','Con không sợ thất bại và biết cách sửa','Được giúp, không bị chê','Lúc bình tĩnh, không trước mặt người khác','“Phần nào khó với con? Mình thử cách khác nhé.”','Con chống chế → “Bố không trách con. Bố muốn giúp con làm tốt hơn.”','So sánh với bạn; áp chuẩn của người lớn'],
+['Con làm tốt','Con thấy nỗ lực có giá trị','Được ghi nhận nỗ lực','Ngay','“Con kiên trì làm lại 3 lần, bố thấy rồi.”','—','“Giỏi quá” chung chung; khen kèm điều kiện'],
+['Con kể chuyện','Con biết bố luôn muốn nghe','Được bố chú ý thật','Ngay, cất điện thoại','“Rồi sao nữa? Con thấy thế nào?”','—','Vừa nghe vừa làm việc; chuyển sang dạy đời'],
+['Bố nóng giận, to tiếng','Con học được cách nhận sai từ chính bố','Bố nhận sai','Ngay khi bình tĩnh lại','“Lúc nãy bố to tiếng, bố xin lỗi. Bố không đồng ý việc X, nhưng bố vẫn thương con.”','Con còn sợ → ôm con, cho con thời gian','Coi như không có gì'],
+['Con có sở thích, tính cách khác bố','Con được là chính mình','Được là chính mình','Mọi lúc','“Kể bố nghe con thích gì ở cái này.”','—','Ép theo lộ trình bố vẽ sẵn'],
+['Con nói dối','Con thấy nói thật an toàn hơn nói dối','Không bị tra hỏi, gài bẫy','Lúc bình tĩnh, nói riêng','“Bố cần con nói thật. Nói thật thì mình cùng sửa, bố không phạt vì sự thật.”','Con im lặng → “Khi nào con sẵn sàng thì kể bố nghe.”','Tra hỏi, gài bẫy, phạt nặng khi con nhận lỗi'],
+['Con cãi lại','Con học cách bất đồng có tôn trọng','Được nói ý kiến của mình','Ngay lúc đó','“Con được quyền không đồng ý. Con nói lại bằng giọng bình thường, bố nghe.”','Leo thang → tạm dừng 10 phút rồi nói tiếp','“Mày dám cãi à”'],
+['Con hỏi câu khó (cái chết, tiền bạc, chuyện người lớn)','Con được trả lời thật, vừa sức hiểu của con','Được trả lời, không bị gạt','Ngay, hoặc hẹn sớm','“Câu hỏi hay đấy. Con nghĩ sao trước đã?” Rồi trả lời ngắn và thật','—','Nói dối cho qua; giảng quá tuổi']]},
+{id:'bm',n:'Bố mẹ',g:'Họ thấy được kính trọng và vẫn còn vai trò trong đời bạn. Hiếu thảo thể hiện qua cách nói và việc có mặt; đúng sai về nội dung ít quan trọng hơn.',tr:[['kb','Nghe quan điểm cũ là muốn cãi → người lớn tuổi cần được nghe hơn cần được sửa.'],['ks','Lo cách bố mẹ ăn uống, chi tiêu → đề xuất một lần, rồi tôn trọng quyền tự quyết của họ.'],['nc','Bố mẹ vẫn coi bạn là trẻ con → đó là tình thương theo cách của họ, không phải đánh giá năng lực của bạn.']],s:[
+['Bố mẹ khuyên mà bạn không đồng ý','Bố mẹ thấy được tôn trọng; bạn vẫn tự quyết','Được nghe, được ghi nhận','Ngay tại chỗ','“Con cảm ơn bố mẹ, con sẽ cân nhắc.” Rồi tự quyết','Bố mẹ nói tiếp → nghe hết, không phản bác: “Dạ, con hiểu bố mẹ lo cho con.”','Tranh luận để chứng minh mình đúng'],
+['Thông báo quyết định lớn (đổi việc, mua nhà)','Bố mẹ yên tâm và thấy vẫn được tham gia','Được biết trước người ngoài, được hỏi ý','Trước khi công bố, gặp trực tiếp','“Con đang tính việc X, con muốn nghe ý bố mẹ trước.”','Bố mẹ phản đối → “Con ghi nhận. Con đã tính rủi ro Y, có gì con báo bố mẹ ngay.”','Để bố mẹ biết qua người khác hoặc mạng xã hội'],
+['Bố mẹ can thiệp chuyện dạy con','Ông bà vẫn gắn bó với cháu; bố mẹ giữ được nguyên tắc dạy con','Được tôn trọng kinh nghiệm','Riêng tư, không trước mặt cháu','“Con hiểu ông bà thương cháu. Vợ chồng con đang thử cách X, ông bà hỗ trợ con nhé.”','Ông bà vẫn làm theo ý mình → nhắc lại nhẹ nhàng; nhượng bộ ở chuyện nhỏ','Sửa ông bà trước mặt cháu'],
+['Bố mẹ so sánh bạn với người khác','Bố mẹ thấy bạn ổn, không cần lo','Muốn con giỏi hơn, an toàn hơn','Ngay tại chỗ','“Dạ, con cũng mừng cho anh ấy. Con đang cố theo cách của con.”','—','Tự ái; kể thành tích để chứng minh'],
+['Bố mẹ nhờ việc khi bạn đang bận','Bố mẹ được giúp mà bạn không bỏ dở việc','Được con ưu tiên','Ngay lúc được nhờ','“Con đang dở việc X, khoảng Y giờ con làm cho bố mẹ được không ạ?”','Việc gấp thật → làm ngay','Gắt “con đang bận”; hứa rồi quên'],
+['Bày tỏ biết ơn, tình cảm','Bố mẹ nghe được điều con thường không nói','Được con nói thương','Dịp lễ, sinh nhật, hoặc bất chợt','“Con cảm ơn bố mẹ đã… Con thương bố mẹ.”','—','Ngại nên không bao giờ nói'],
+['Bố mẹ ốm, cần quyết định điều trị','Bố mẹ được chăm tốt nhất và được tự quyết','Được tôn trọng quyền tự quyết','Họp gia đình có anh chị em','“Con hỏi bác sĩ rồi, có 2 hướng X/Y. Bố muốn thế nào?”','Bố mẹ từ chối điều trị → hỏi điều họ lo, nhờ bác sĩ giải thích','Tự quyết thay; bàn trước mặt người bệnh như họ không có mặt']]},
+{id:'ho',n:'Anh chị em, họ hàng, bên vợ',g:'Giữ tình thân và hòa khí mà vẫn có ranh giới rõ. Với bên vợ: lễ phép, để vợ là người nói chuyện khó với gia đình cô ấy.',tr:[['ks','Muốn giải quyết hộ chuyện của anh chị em → hỏi họ có cần không trước.'],['nc','Họ hàng hỏi chuyện riêng, so sánh → họ xã giao, không có ác ý.']],s:[
+['Bố mẹ vợ góp ý về bạn','Bố mẹ vợ yên tâm về con rể','Được con rể lễ phép','Ngay tại chỗ','“Dạ, con cảm ơn bố mẹ, con sẽ chú ý.” Nếu có vấn đề, để vợ nói','Góp ý không đúng → nói với vợ, không nói trực tiếp','Phản bác trực tiếp với bố mẹ vợ'],
+['Giỗ, Tết, đám cưới họ hàng','Người lớn thấy được kính trọng; gia đình gắn kết','Có mặt, đúng lễ, hỏi thăm người lớn','Suốt sự kiện','Chào hỏi đúng thứ bậc, hỏi thăm sức khỏe, nghe người lớn kể chuyện','Bị kéo vào tranh luận → “Dạ, mỗi người một ý ạ”, rồi chuyển chủ đề','Kể lương, chức vụ; cãi chuyện chính trị, chuyện xã hội'],
+['Họ hàng hỏi chuyện riêng (lương, sinh con)','Xã giao trôi chảy, không ai mất lòng','Xã giao, không có ác ý','Ngay, nhẹ nhàng','“Dạ cũng ổn cô/chú ạ. Cô/chú dạo này khỏe không?”','Hỏi dồn → “Chuyện đó vợ chồng con xin phép giữ riêng ạ”, mỉm cười','Tự ái; trả lời gắt'],
+['Họ hàng hỏi vay tiền','Giữ tình thân mà không gánh rủi ro quá sức','Được giúp, không bị từ chối phũ','Trả lời trong 1–2 ngày, không hứa ngay','“Để em bàn với vợ, mai em trả lời anh.” Rồi rõ ràng: “Em giúp được X, không hơn được.”','Họ phật lòng → “Em hiểu anh đang khó. Em chỉ làm được trong khả năng.”','Hứa rồi lần lữa; cho vay số tiền mình không thể mất'],
+['Họ hàng nhờ xin việc','Giúp đúng cách, không vi phạm nguyên tắc','Được ưu tiên','Ngay khi được nhờ','“Em giới thiệu được hồ sơ qua kênh tuyển dụng, kết quả do bên tuyển chọn.”','Họ ép → “Việc này em làm sai quy định thì cả em và cháu đều thiệt.”','Hứa chắc chắn'],
+['Anh chị em bất đồng chuyện chăm bố mẹ, tài sản','Công bằng, giữ hòa khí, bố mẹ là trung tâm','Được đối xử công bằng','Họp đủ mặt, có thông tin rõ','“Mình thống nhất mục tiêu là bố mẹ được chăm tốt nhất, rồi chia việc theo khả năng.”','To tiếng → tạm dừng, ghi lại những điểm đã thống nhất','Nhắc chuyện cũ; nói qua người thứ ba'],
+['Họ hàng chê cách bạn sống, dạy con','Giữ quan hệ, không phải biện hộ','Được lắng nghe','Ngay tại chỗ','“Dạ, cảm ơn cô/chú quan tâm. Vợ chồng con đang theo cách của mình.”','—','Giải thích dài; cãi'],
+['Anh chị em bên vợ','Được coi như người nhà, giữ khoảng cách vừa đủ','Thân thiện, không xen vào chuyện riêng','Dịp gặp mặt','Hỏi thăm; giúp khi được nhờ; chuyện khó thì để vợ nói','—','Góp ý chuyện riêng của họ; bàn tiền bạc khi chưa thống nhất với vợ']]},
+{id:'ban',n:'Bạn bè',g:'Bình đẳng, cho và nhận cân bằng. Bạn thân là nơi được thật, không phải nơi biểu diễn.',tr:[['hp','Gặp bạn lúc đang “phê” thành tích, nhất là khi có rượu bia → đếm: mình đã hỏi bao nhiêu câu về họ?'],['ad','Chê cách bạn sống, làm việc → bạn không phải cấp dưới của bạn.']],s:[
+['Bạn thân gặp khó khăn','Bạn thấy có người bên cạnh','Được lắng nghe trước','Khi họ mở lời','“Mày muốn tao nghe thôi hay góp ý?”','Bạn không muốn nói → “Lúc nào cần thì gọi tao.”','Tư vấn ngay; kể chuyện của mình để so sánh'],
+['Bạn thành công hơn mình','Mừng thật cho bạn','Được chúc mừng thật lòng','Ngay','“Chúc mừng mày. Kể tao nghe mày làm thế nào.”','—','Chuyển sang kể thành tích của mình'],
+['Buổi gặp có rượu bia','Vui, gắn kết, không có câu nào phải hối hận','Vui, không bị thuyết giảng','Suốt buổi','Đếm số câu mình hỏi về người khác; đặt giới hạn số ly từ trước','—','Khoe; tranh luận để thắng; hứa hẹn'],
+['Từ chối lời mời uống, ép uống','Giữ sức khỏe và nguyên tắc mà không mất vui','Mọi người cùng vui','Ngay từ đầu buổi','“Hôm nay tao không uống được, tao ngồi chơi với anh em ly nước thôi.”','Bị ép → “Tao có việc sáng mai, anh em thông cảm.” Giữ vững','Nhận rồi uống quá'],
+['Bạn nhờ vay tiền, nhờ việc quá sức','Giúp trong khả năng, không mất tình','Được từ chối tế nhị','Nói rõ ngay, không hẹn lập lửng','“Tao không làm được việc này, nhưng tao giúp mày được ở phần X.”','Bạn giận → “Tao hiểu. Tao vẫn ở đây nếu mày cần phần X.”','Hứa rồi né tránh'],
+['Bạn lâu không liên lạc, giờ nhờ việc','Giúp nếu được, không thấy bị lợi dụng','Được đón tiếp tử tế','Khi được nhờ','“Lâu quá. Mày kể tao nghe đang cần gì.” Rồi nói rõ phần giúp được','—','Mỉa mai “giờ mới nhớ tao”'],
+['Bạn nói điều làm bạn tổn thương','Nói ra để giữ tình bạn, không để bụng','Không bị trách móc','Riêng, sau khi bình tĩnh','“Câu hôm trước làm tao hơi buồn. Chắc mày không có ý đó, tao nói ra để mình khỏi lấn cấn.”','Bạn phủ nhận → “Ok, tao chỉ muốn nói ra thôi.”','Im rồi xa dần; kể với bạn khác'],
+['Bất đồng quan điểm, chuyện chính trị','Giữ tình bạn hơn giữ quan điểm','Không bị phán xét','Nói 1 lần rồi chuyển chủ đề','“Mỗi đứa một góc nhìn, tao hiểu ý mày.”','—','Cố thuyết phục người kia']]},
+{id:'xh',n:'Xã hội, cộng đồng',g:'Lịch sự, ngắn gọn, giải quyết được việc. Bạn không cần người lạ công nhận. Ranh giới do chính bạn đặt ra.',tr:[['kb','Người lạ thái độ, bình luận trên mạng → hỏi: một tuần nữa chuyện này còn quan trọng không?'],['nc','Người phục vụ chậm, không để ý đến mình → họ đang bận, không phải đang coi thường bạn.']],s:[
+['Người lạ thái độ (phục vụ, tài xế)','Việc được giải quyết, không ai mất phẩm giá','Lịch sự, giải quyết việc','Nói 1 lần, bình tĩnh','“Anh/chị giúp em X nhé.” Không được thì phản ánh qua kênh chính thức','—','Tranh cãi để đòi được tôn trọng'],
+['Người giúp việc, bảo vệ, tài xế riêng','Họ được tôn trọng như mọi người','Được đối xử tử tế, việc giao rõ','Hằng ngày','“Cảm ơn chị.” Giao việc rõ; góp ý riêng, nhẹ nhàng','—','Ra lệnh trống không; trút bực lên người yếu thế'],
+['Hàng xóm gây ồn, làm phiền','Hết phiền mà vẫn giữ tình làng xóm','Được nói tử tế','Lúc bình thường, không lúc đang bực','“Anh ơi, nhà em có cháu nhỏ ngủ sớm, anh giúp em vặn nhỏ sau 10 giờ được không ạ?”','Không hợp tác → báo ban quản lý hoặc tổ dân phố','Đập cửa lúc nửa đêm; nói xấu khắp khu'],
+['Gặp thầy cô của con','Thầy cô và gia đình cùng hợp tác vì con','Được tôn trọng chuyên môn','Hẹn trước, không trước mặt con','“Cô thấy cháu ở lớp thế nào? Ở nhà bố mẹ có thể hỗ trợ gì thêm?”','Cô phàn nàn về con → ghi nhận, hỏi ví dụ cụ thể, không bênh con ngay','Chất vấn trước mặt con; quà cáp để nhờ ưu ái'],
+['Nhóm Zalo (gia đình, phụ huynh, công ty)','Thông tin rõ, không gây căng thẳng','Ngắn, đúng chủ đề','Giờ hành chính hoặc giờ hợp lý','Ngắn gọn, đúng chủ đề; chuyện riêng thì nhắn riêng','Bị chỉ trích trong nhóm → “Em nhắn riêng anh/chị nhé”, rồi nhắn riêng','Tranh luận trong nhóm; gửi khi đang bực; nhắn lúc khuya'],
+['Bình luận trên mạng xã hội','Giữ hình ảnh và sự bình yên của mình','Không ai kỳ vọng bạn phải bình luận','Để 24 giờ','Hỏi: bài này có giúp gì cho mục tiêu của mình không?','Bị công kích → không trả lời công khai','Viết khi đang bực hoặc đang hưng phấn']]},
+{id:'ceo',n:'CEO / BOD',g:'Điều bạn được đánh giá: sếp có tiết kiệm được thời gian và an tâm hơn sau mỗi lần làm việc với bạn không. Trợ lý giỏi làm cho sếp tỏa sáng. Kết luận trước, tối đa 3 ý, đưa sẵn phương án.',tr:[['hp','Báo cáo thành công thì lan man, nói quá → viết 3 gạch đầu dòng trước khi gặp, chỉ nói đúng 3 ý đó.'],['nc','Sếp không phản hồi, bị bỏ qua trong họp → mặc định lý do trung tính trước (sếp bận, chưa đọc), hỏi lại một lần.'],['ad','Muốn sếp làm theo cách mình → đưa phương án, sếp quyết.']],s:[
+['Báo cáo tiến độ','Sếp nắm bức tranh trong 1 phút và biết cần quyết gì','Biết ngay việc nào đúng hạn, việc nào có rủi ro','Theo lịch cố định, không chờ sếp hỏi','“3 việc đúng hạn, 1 việc có rủi ro: X. Em đề xuất Y.”','Sếp hỏi sâu → trả lời đúng câu hỏi; không biết thì hẹn giờ trả lời','Kể diễn biến theo thứ tự thời gian'],
+['Xin quyết định','Sếp quyết nhanh, đúng, với đủ thông tin','Có sẵn phương án, chỉ việc chọn','Đầu ngày hoặc ngay sau một tin tốt','“Có 2 phương án A/B. Em đề xuất A vì… Anh duyệt A được không ạ?”','Sếp chưa quyết → “Anh cần thêm thông tin gì để quyết?”','Hỏi mở “Anh thấy sao?” khi chưa có đề xuất'],
+['Bất đồng với ý sếp','Quyết định tốt hơn, sếp vẫn giữ vai trò người quyết','Được tôn trọng, có dữ liệu để cân nhắc','Gặp riêng, trước khi quyết định được chốt','“Em hiểu mục tiêu của anh là X. Em lo rủi ro Y, dữ liệu là Z. Anh cân nhắc thêm giúp em.”','Sếp vẫn giữ ý → làm theo hết sức, ghi nhận rủi ro một lần bằng văn bản','Phản bác trước mặt người khác; phản bác lại sau khi đã chốt'],
+['Sếp nói sai số liệu trước người khác','Thông tin đúng mà sếp không mất mặt','Giữ thể diện','Nhắn riêng ngay lúc đó, hoặc ngay sau buổi','Nhắn riêng: “Anh ơi, số mới nhất là X, em gửi anh để nắm.”','—','Đính chính công khai: “Không phải đâu anh”'],
+['Sếp đang bực, đang mắng','Sếp thấy vấn đề được tiếp nhận; bạn giữ bình tĩnh','Được xả ra, và thấy vấn đề được tiếp nhận','Nghe hết, không ngắt lời','“Em ghi nhận. Em xử lý X trước giờ Y và báo lại anh.”','Sếp trách sai → sau khi sếp dịu lại, gặp riêng bổ sung thông tin','Giải thích, đổ lỗi, tự ái ngay tại chỗ'],
+['Quá tải hoặc việc ngoài phạm vi','Việc quan trọng nhất được làm tốt','Việc vẫn được làm, không nghe than','Ngay khi được giao','“Em đang có A, B, C. Nếu làm việc này, anh muốn em lùi việc nào ạ?”','Sếp nói “làm hết” → thống nhất thứ tự ưu tiên và hạn mới bằng văn bản','Nhận hết rồi trễ; từ chối thẳng'],
+['Tin xấu, dự án trễ','Sếp không bị bất ngờ, có thời gian xoay xở','Biết sớm, có phương án','Ngay khi phát hiện, không để qua đêm','“Việc X sẽ trễ 1 tuần vì Y. Tác động là Z. Em đã làm A, đề xuất B.”','Sếp nổi giận → xem tình huống “Sếp đang bực”','Giấu đến phút cuối; chỉ báo vấn đề mà không có giải pháp'],
+['Muốn được ghi nhận thành tích','Kết quả được thấy; công của nhóm được ghi nhận','Thấy kết quả, không thấy bạn khoe','Lồng vào báo cáo định kỳ','“Kết quả: X, tăng Y%. Ghi nhận nhóm A đã…”','—','Kể dài, kể lúc sếp đang bận'],
+['Sếp không phản hồi','Việc không bị tắc, sếp không thấy bị hối thúc','Không bị hối thúc','Sau 24 giờ, hoặc trước hạn chót','“Em nhắc lại việc X, em cần quyết định trước ngày Y để kịp Z.”','Vẫn im lặng → hỏi trực tiếp vào lúc sếp rảnh, đề xuất mặc định: “Nếu đến Y chưa có ý kiến, em làm theo phương án A.”','Nhắn dồn liên tục; tự hiểu là bị xem nhẹ'],
+['Đề xuất ý tưởng mới','Ý tưởng được xét đúng giá trị','Thấy lợi ích và chi phí trong 1 phút','Lúc sếp thoải mái, không giữa khủng hoảng','Bản 1 trang: vấn đề, giải pháp, lợi ích, chi phí, bước thử nhỏ','Sếp gạt đi → hỏi “Điều gì cần đúng để anh cân nhắc lại?”','Trình bày khi đang hưng phấn, chưa có số liệu'],
+['Bàn về lộ trình sự nghiệp','Hiểu rõ điều sếp cần thấy để tin tưởng giao việc lớn hơn','Bạn đã làm tốt vai trò hiện tại trước','Sau một kết quả tốt, xin lịch hẹn riêng','“Em muốn phát triển theo hướng X. Theo anh, em cần chứng minh thêm gì?”','Sếp chưa cam kết → ghi nhận, hẹn xem lại sau 3 tháng','Đòi hỏi, so sánh với người khác'],
+['Làm việc với sếp của sếp (Chủ tịch, cấp tập đoàn)','Giữ uy tín cho cả sếp trực tiếp và cho mình','Thông tin đúng, đúng thẩm quyền','Khi được hỏi trực tiếp','Trả lời đúng câu hỏi, rồi báo lại sếp: “Anh Chủ tịch hỏi em X, em đã trả lời Y.”','Bị hỏi điều nhạy cảm → “Dạ, phần này em xin phép báo anh [sếp] để trả lời đầy đủ.”','Vượt cấp; kể chuyện nội bộ; tự đề cao mình']]},
+{id:'dn',n:'Đồng nghiệp, cuộc họp',g:'Là trợ lý CEO, bạn được nghe theo quyền mượn từ CEO, không phải quyền của chính mình. Dùng quyền mượn như quyền thật thì ngang cấp sẽ phản ứng ngầm.',tr:[['ks','Can thiệp vào việc của phòng khác → hỏi: việc này có nằm trong vai trò, nhiệm vụ của mình không?'],['hp','Nói nhiều nhất phòng họp → 1 ý, 1 số liệu, 1 đề xuất, dưới 60 giây.']],s:[
+['Phát biểu trong họp có lãnh đạo','Đóng góp đúng lúc, đúng vai, có giá trị mới','Ngắn, đúng vai, có giá trị mới','Sau khi người cấp cao hơn đã nói, hoặc khi được hỏi','1 ý, 1 số liệu, 1 đề xuất, dưới 60 giây','Bị ngắt lời → dừng, ghi lại, gửi ý bằng văn bản sau họp','Nói nhiều nhất phòng; trả lời thay người khác'],
+['Không đồng ý với ý kiến trong họp','Quyết định tốt hơn, không ai mất mặt','Tranh luận về vấn đề, không nhắm vào người','Hỏi ngay trong họp; phản biện sâu để sau họp','“Em hỏi thêm: nếu X xảy ra thì mình xử lý thế nào?”','Người kia phản ứng gay gắt → “Em chỉ muốn mình lường trước. Mình bàn thêm sau họp nhé.”','“Cái này sai”; mỉa mai'],
+['Truyền đạt chỉ đạo của CEO tới phòng ban','Chỉ đạo được thực hiện mà quan hệ ngang cấp vẫn tốt','Biết rõ đây là ý CEO, không phải ý bạn','Văn bản, kèm bối cảnh','“Theo chỉ đạo của anh [CEO] ngày X: … Anh chị cần em hỗ trợ gì?”','Phòng ban phản đối → ghi nhận ý kiến, chuyển lại CEO nguyên văn','Ra lệnh bằng giọng của mình; thêm ý cá nhân vào'],
+['Nhờ ngang cấp hỗ trợ','Việc được làm, họ thấy được tôn trọng','Được hỏi trước, được ghi nhận sau','Hỏi lịch trước, không nhờ gấp vô lý','“Bên anh đang ưu tiên gì? Việc X cần trước ngày Y, anh sắp xếp được không?”','Họ từ chối → hỏi điều kiện để họ làm được, hoặc tìm phương án khác','Lấy tên CEO ra để ép'],
+['Ngang cấp làm chậm, làm không đạt','Việc được gỡ, quan hệ được giữ','Không bị bêu, được hỗ trợ','Gặp riêng trước, chỉ báo lên khi đã thử mà không được','“Mình thấy việc X đang chậm, bên anh vướng gì, mình gỡ được gì?”','Vẫn không chuyển biến → báo họ trước: “Em sẽ phải báo anh [CEO] để xin hỗ trợ.”','Báo CEO trước khi nói với họ'],
+['Đồng nghiệp nói xấu người khác với bạn','Không tham gia, vẫn giữ quan hệ với cả hai','Được đồng tình','Ngay lúc đó','“Chắc có lý do. Anh nói thẳng với anh ấy có khi dễ hơn.” Rồi chuyển chủ đề','Họ tiếp tục → “Em không rõ chuyện này nên không dám nói.”','Hùa theo; mang chuyện đi kể'],
+['Đồng nghiệp cạnh tranh, giữ thông tin','Hợp tác được dù không thân','Không bị đe dọa vị trí','Khi cần phối hợp','Hỏi theo mục tiêu chung; ghi nhận công khai khi họ giúp','Vẫn giữ thông tin → đề nghị chính thức qua email, cc người liên quan','Trả đũa; mách sếp ngay'],
+['Họp online nhiều người','Họp ngắn, rõ ai làm gì','Không bị nói chồng lời','Suốt buổi họp','Gọi tên người cần trả lời rồi hỏi câu cụ thể; tóm tắt ai làm gì ở cuối buổi','—','Nói chồng lời; tắt camera rồi làm việc khác']]},
+{id:'cd',n:'Cấp dưới',g:'Cấp dưới cần biết rõ kỳ vọng và có đất để phát triển. Giao kết quả thay vì giao cách làm; khen công khai, góp ý riêng.',tr:[['ad','Sửa từng chi tiết của cấp dưới → giao kết quả, không giao cách làm.'],['ks','Muốn làm thay khi họ chậm → hỏi: họ cần gì để tự làm được?']],s:[
+['Giao việc','Kết quả đạt, người làm lớn lên qua việc','Rõ kết quả, hạn, quyền hạn','Đầu tuần hoặc đầu ngày','“Kết quả cần là X, hạn Y, em được quyết Z. Em định làm thế nào?”','Họ chưa rõ → nhờ họ nhắc lại theo cách hiểu của họ','Giao cách làm chi tiết; giao miệng không ghi lại'],
+['Cấp dưới làm sai','Họ hiểu và sửa được, không mất tự tin','Được góp ý riêng, cụ thể, có hướng sửa','Trong 24 giờ, gặp riêng','“Trong buổi X, khi em làm Y, kết quả là Z. Lần sau mình làm thế nào?”','Họ chống chế → “Anh không tìm người có lỗi, anh muốn lần sau tốt hơn.”','Mắng trước người khác; chỉ trích tính cách'],
+['Cấp dưới làm tốt','Điều tốt được lặp lại','Được ghi nhận cụ thể, công khai','Ngay, trước nhóm','“Em xử lý X rất chắc, nhờ vậy mình kịp Y.”','—','Khen chung chung; nhận công về mình'],
+['Cấp dưới lớn tuổi hơn mình','Họ được tôn trọng về tuổi, rõ ràng về vai trò','Được tôn trọng kinh nghiệm','Khi giao việc','Xưng “anh/chị – em”: “Em cần anh hỗ trợ X trước Y. Anh thấy cách nào hợp lý?”','Họ coi thường → nói riêng: “Em tôn trọng kinh nghiệm của anh. Việc này em cần anh theo hướng đã thống nhất.”','Ra lệnh trống không; e dè không dám giao'],
+['Cấp dưới gặp chuyện riêng, xin nghỉ','Họ thấy được quan tâm như một con người','Được thông cảm','Ngay khi biết','“Em cứ lo việc nhà trước. Việc gì cần bàn giao, mình xếp lại.”','—','Hỏi dồn chuyện riêng; tỏ ra khó chịu'],
+['Báo tin xấu (không tăng lương, cắt giảm)','Rõ ràng, giữ phẩm giá cho người nghe','Được nói thẳng, được tôn trọng','Gặp riêng, đầu tuần, không chiều thứ Sáu','“Anh muốn nói thẳng: X. Lý do là Y. Anh hỗ trợ được Z.”','Họ xúc động → im lặng, để họ nói; hẹn gặp lại','Vòng vo; hứa điều không chắc'],
+['Cấp dưới đề xuất ý tưởng chưa tốt','Họ tiếp tục dám đề xuất','Được lắng nghe nghiêm túc','Ngay','“Phần X hay. Nếu gặp tình huống Y thì ý tưởng này xử lý thế nào?”','—','Gạt ngay; chê trước nhóm']]},
+{id:'dt',n:'Đối tác, nhà nước, báo chí',g:'Với khách hàng B2G, nghi thức và sự an toàn của người quyết định quan trọng ngang với nội dung. Không ai ký khi cảm thấy có rủi ro cho bản thân.',tr:[['hp','Nói nhanh, nói nhiều, nhượng bộ khi vừa “thắng” được deal → xác nhận bằng văn bản, không chốt miệng lúc đang hưng phấn.'],['nc','Đối tác chậm phản hồi → nhắc theo lịch, không suy diễn thái độ.']],s:[
+['Gặp lần đầu cơ quan nhà nước','Họ thấy bạn là đối tác đáng tin, hiểu nhu cầu của họ','Đúng nghi thức, đúng cấp, có công văn','Sau khi có công văn hoặc người giới thiệu','Chào hỏi → giới thiệu ngắn → hỏi nhu cầu và ưu tiên của họ → chỉ đề xuất khi được mời','Họ dè dặt → không ép, hẹn gửi tài liệu và gặp lại','Chào hàng ngay; xưng hô ngang hàng với lãnh đạo của họ'],
+['Khách hỏi điều chưa có câu trả lời','Giữ uy tín bằng sự trung thực','Trung thực, hẹn cụ thể','Ngay tại chỗ','“Câu này em cần xác nhận với bộ phận kỹ thuật, em gửi anh trước thứ X.”','—','Đoán; hứa cho qua'],
+['Đàm phán giá, điều khoản','Cả hai bên đều thấy được lợi và có thể trình cấp trên','Thấy mình được lợi, giữ thể diện với cấp trên của họ','Sau khi hai bên đã thống nhất giá trị','“Để anh dễ trình lãnh đạo, bên em đề xuất phương án X…”','Bế tắc → tách vấn đề nhỏ ra, chốt phần đã thống nhất trước','Ép hạn; nhượng bộ khi đang hưng phấn'],
+['Sau buổi làm việc','Hai bên cùng hiểu một nội dung','Có văn bản ghi lại để trình nội bộ','Trong 24 giờ','Email ghi nhớ: điểm đã thống nhất, việc cần làm, ai làm, hạn','Đối tác sửa nội dung → xác nhận lại bản cuối','Chỉ trao đổi miệng'],
+['Bàn nhậu, tiếp khách','Gắn kết, không có lời hứa nào phải rút lại','Vui vẻ, tôn trọng, không bàn sâu việc','Suốt buổi','Nghe nhiều, mời đúng thứ bậc, hỏi thăm gia đình, sở thích','Bị ép hứa → “Việc này em xin phép bàn chính thức ở văn phòng ạ.”','Khoe; hứa hẹn khi đã uống; nói xấu ai'],
+['Đối tác trễ hẹn, không phản hồi','Việc tiếp tục, không ai mất mặt','Không bị chất vấn','Nhắc lần 1 sau 3 ngày, lần 2 qua đầu mối khác','“Em xin phép nhắc lại việc X, bên em cần Y để kịp Z.”','Vẫn không phản hồi → đề nghị lãnh đạo hai bên trao đổi','Trách móc; than phiền với bên thứ ba'],
+['Từ chối yêu cầu không phù hợp','Không mất mặt, vẫn giữ quan hệ','Không bị từ chối cụt','Gặp hoặc gọi điện, không nhắn tin','“Việc này bên em chưa thể làm vì quy định X, bên em có thể hỗ trợ theo cách Y.”','Họ phật lòng → nhắc lại thiện chí, đề xuất phương án thay thế','Từ chối cụt; im lặng'],
+['Phóng viên, báo chí hỏi','Thông tin ra ngoài đúng và đúng thẩm quyền','Có câu trả lời','Ngay','“Em xin phép chuyển câu hỏi cho bộ phận truyền thông để trả lời chính thức.”','Họ nài → giữ nguyên câu trả lời, lịch sự','Trả lời khi chưa được ủy quyền; “nói riêng thôi nhé”']]},
+{id:'chung',n:'Mọi tầng',g:'Những tình huống gặp ở bất kỳ tầng nào. Áp dụng xong thì đối chiếu thêm với mục tiêu của tầng tương ứng.',tr:[['nc','Bị cướp công, bị nói xấu, bị đổ lỗi đều chạm vào điểm này → chờ dịu lại rồi mới phản hồi, dùng dữ liệu thay vì cảm xúc.']],s:[
+['Bị cướp công','Công sức được ghi nhận đúng mà không gây chiến','—','Gặp riêng, sau khi bình tĩnh','Với người đó: “Phần X là em làm, lần sau mình ghi rõ phân công nhé.” Phòng ngừa: báo cáo bằng văn bản, ghi tên người thực hiện','Lặp lại → trao đổi với cấp trên bằng dữ liệu, không bằng cảm xúc','Tranh công trong họp; nói xấu sau lưng'],
+['Bị nói xấu sau lưng','Sự thật rõ ràng, không thêm thù','—','Gặp riêng, khi đã bình tĩnh','“Em nghe có thông tin X. Em muốn hỏi trực tiếp anh cho rõ.”','Họ chối → “Vậy tốt quá, em chỉ muốn rõ.” Rồi để kết quả công việc lên tiếng','Điều tra; phản đòn; kể khắp nơi'],
+['Bị đổ lỗi','Sự thật được xác lập, tập trung khắc phục','—','Ngay, giọng bình tĩnh','“Mình tách 2 việc: khắc phục trước, nguyên nhân sau. Về nguyên nhân, dữ liệu là X.”','Vẫn bị đổ lỗi → đề nghị rà soát chính thức bằng văn bản','Đổ ngược lại; cãi trước đám đông'],
+['Nhận lời phê bình','Học được điều đúng, giữ bình tĩnh','—','Ngay lúc đó','“Cảm ơn anh/chị. Anh/chị cho em một ví dụ cụ thể được không?”','Phê bình sai → đợi họ nói xong: “Em xin bổ sung thông tin X để anh/chị nắm đủ.”','Giải thích ngay; tự ái'],
+['Nhận lời khen','Đón nhận khiêm tốn, chia công','—','Ngay lúc đó','“Cảm ơn anh/chị. Có công của X nữa.”','—','Chối lời khen; kể thêm thành tích (bẫy hưng phấn)'],
+['Lỡ nói hớ','Sửa nhanh, giảm tổn thương','—','Càng sớm càng tốt','“Em xin rút lại câu vừa rồi, em nói chưa đúng. Ý em là…”','Người kia vẫn buồn → xin lỗi riêng thêm một lần','Lấp liếm; giải thích dài'],
+['Xin lỗi khi mắc lỗi lớn','Nhận trách nhiệm trọn vẹn, khôi phục niềm tin','—','Sớm nhất, gặp trực tiếp','4 phần: “Em sai ở X. Hậu quả là Y. Em đã khắc phục Z. Từ nay em sẽ W.”','Chưa được tha thứ → chấp nhận, kiên trì bằng hành động','Thêm “nhưng”; đổ cho hoàn cảnh'],
+['Phải nói sự thật khó nghe','Sự thật được nói ra cùng với lòng tốt','—','Riêng tư, lúc người nghe đủ vững','“Em nói điều này vì em quý anh: X.”','Họ phản ứng mạnh → không tranh cãi, để họ có thời gian','Nói lúc họ đang yếu lòng; nói để hả giận'],
+['Bị hỏi điều không muốn trả lời','Giữ riêng tư mà không nói dối','—','Ngay','“Chuyện đó em xin phép giữ riêng ạ.” Mỉm cười, chuyển chủ đề','Hỏi tiếp → nhắc lại y như cũ, nhẹ nhàng','Nói dối; gắt'],
+['Đám tang, chia buồn','Người mất được kính trọng, gia đình được an ủi','—','Trong những ngày tang lễ','“Xin chia buồn cùng gia đình. Có việc gì cần, anh/chị cứ báo em.”','—','Hỏi chi tiết nguyên nhân; nói “ai rồi cũng thế”; bàn chuyện công việc'],
+['Thăm người ốm','Người ốm thấy được quan tâm, không bị mệt thêm','—','Hỏi trước giờ thăm','Nói ngắn, hỏi họ cần gì, ở lại vừa đủ','—','Kể bệnh của người khác; khuyên cách chữa'],
+['Quà cáp, phong bì','Giữ liêm chính mà không làm người khác mất mặt','—','Ngay khi được tặng, nói riêng','Quà nhỏ mang tính lễ: cảm ơn. Tiền, quà giá trị: “Em cảm ơn tấm lòng của anh, nhưng quy định bên em không nhận. Mình làm việc tốt với nhau là quý rồi.”','Họ nài → giữ nguyên, gửi trả kèm lời cảm ơn','Nhận rồi áy náy; từ chối gay gắt trước đám đông']]}],
+DIL:[
+{t:'Kẹt giữa vợ và mẹ',p:[['Vợ','Được tôn trọng, có tiếng nói trong gia đình nhỏ'],['Mẹ','Được kính trọng, còn vai trò với con cháu'],['Bạn','Hòa khí, không phải chọn phe'],['Các con','Không khí gia đình êm ấm']],c:'Cả hai đều thương bạn và các cháu.',o:[['Đứng hẳn về một phía','Nhanh gọn','Người kia tổn thương sâu, mâu thuẫn lặp lại'],['Im lặng, để hai người tự xử','Tránh va chạm','Mâu thuẫn tích tụ, vợ thấy bị bỏ rơi'],['Làm vùng đệm: nghe riêng từng người, tự mình nói với mẹ, nhận ý kiến là của mình','Giữ thể diện cả hai','Bạn chịu áp lực']],b:'Phương án 3. Vợ chồng thống nhất trước. Với mẹ, bạn là người nói, bằng lời của con.',w:'Với vợ: “Anh hiểu em khó xử. Để anh nói với mẹ, theo cách của anh.” Với mẹ: “Mẹ ơi, chuyện X con muốn làm theo cách Y, con tính rồi. Con cảm ơn mẹ lo cho bọn con.”'},
+{t:'Hai sếp chỉ đạo ngược nhau',p:[['Sếp A, sếp B','Chỉ đạo của mình được thực hiện, không mất mặt'],['Bạn','Không bị kẹt, không mất lòng ai'],['Công ty','Quyết định đúng']],c:'Cả hai cùng muốn việc thành công.',o:[['Làm theo người cấp cao hơn','Dễ','Người kia thấy bị qua mặt'],['Làm cả hai hướng','Không ai phật lòng ngay','Tốn sức, kết quả mâu thuẫn'],['Đưa mâu thuẫn ra minh bạch để hai người thống nhất','Đúng, bền','Hơi ngại lúc đầu']],b:'Phương án 3. Báo cả hai bằng văn bản trung tính; trong lúc chờ, làm phần không mâu thuẫn.',w:'“Em đang nhận 2 hướng: anh A muốn X, anh B muốn Y. Hai hướng này ảnh hưởng Z. Em đề xuất hai anh thống nhất giúp em, trong lúc đó em làm trước phần W.”'},
+{t:'Được nhờ làm việc sai nguyên tắc (bởi sếp hoặc người có ơn)',p:[['Người nhờ','Được giúp, không mất mặt'],['Bạn','Giữ liêm chính và quan hệ'],['Tổ chức','Tuân thủ quy định']],c:'Không ai muốn bị liên lụy vào rủi ro.',o:[['Làm theo','Giữ lòng người nhờ','Rủi ro pháp lý và lương tâm'],['Từ chối thẳng','Giữ nguyên tắc','Mất lòng'],['Từ chối việc sai, đề xuất cách đúng để vẫn đạt mục tiêu','Bảo vệ cả hai bên','Tốn công nghĩ phương án']],b:'Phương án 3. Đặt rủi ro của chính người nhờ lên trước.',w:'“Em hiểu anh cần đạt X. Cách Y thì vướng quy định Z, có thể ảnh hưởng đến chính anh. Em đề xuất cách W, vẫn đạt mục tiêu mà an toàn.”'},
+{t:'Sự thật sẽ làm người thân tổn thương',p:[['Người nghe','Được biết sự thật để tự quyết, nhưng cần được nâng đỡ'],['Bạn','Trung thực mà không tàn nhẫn']],c:'Bạn nói vì muốn họ tốt hơn.',o:[['Nói thẳng hết','Trung thực','Có thể làm họ sụp đổ'],['Giấu, hoặc nói dối thiện ý','Tránh đau lúc này','Mất niềm tin khi họ biết'],['Nói sự thật chính, liều lượng vừa sức, kèm hỗ trợ','Thật và tử tế','Cần chọn lúc và chọn lời kỹ']],b:'Phương án 3. Hỏi họ muốn biết đến đâu; nói điều chính, không thêm phán xét; ở lại cùng họ sau đó.',w:'“Mày muốn tao nói thật hết không? … Tao thấy X chưa ổn ở chỗ Y. Tao nói vì tao muốn mày thắng. Mình cùng xem cách sửa nhé.”'},
+{t:'Người có ơn nhờ việc mình không làm được',p:[['Người có ơn','Được giúp'],['Bạn','Trả ơn mà không vượt khả năng hoặc nguyên tắc']],c:'Mối quan hệ quý hơn một việc cụ thể.',o:[['Nhận lời rồi tìm cách xoay','Giữ lòng','Thất hứa thì mất cả ơn lẫn tình'],['Từ chối cứng','Rõ ràng','Bị xem là vô ơn'],['Từ chối phần không thể, giúp phần có thể','Trả ơn thật lòng trong khả năng','Phải nói thẳng']],b:'Phương án 3.',w:'“Ơn anh em luôn nhớ. Việc X thì em thật sự không làm được vì Y. Em giúp được Z, anh thấy có ích không?”'},
+{t:'Biết đồng nghiệp sai phạm',p:[['Đồng nghiệp','Có cơ hội tự sửa'],['Công ty','Tuân thủ'],['Bạn','Liêm chính, không trở thành người tố giác thiếu công bằng']],c:'Không ai muốn chuyện nhỏ thành lớn.',o:[['Im lặng','Tránh va chạm','Đồng lõa'],['Báo cáo ngay','Đúng quy định','Có thể chưa đủ thông tin'],['Nói riêng với người đó trước, cho họ cơ hội tự sửa; không sửa thì báo cáo','Công bằng và có trách nhiệm','Cần can đảm']],b:'Phương án 3 cho lỗi nhỏ. Với sai phạm nghiêm trọng hoặc vi phạm pháp luật: báo theo kênh chính thức ngay.',w:'“Mình thấy X có vẻ chưa đúng quy định. Mình nghĩ anh nên chủ động điều chỉnh trước khi thành chuyện lớn.”'},
+{t:'Sếp đã chốt một quyết định bạn tin là sai',p:[['Sếp','Quyết định được thực hiện'],['Bạn','Trung thực về rủi ro, vẫn là người đáng tin'],['Công ty','Kết quả tốt']],c:'Cả hai cùng muốn kết quả tốt.',o:[['Làm theo nhưng âm thầm phản đối','Tránh va chạm','Làm nửa vời, mất uy tín'],['Tự làm khác đi','Theo ý mình','Vi phạm vai trò'],['Ghi nhận rủi ro bằng văn bản một lần, rồi làm hết sức và theo dõi chỉ số cảnh báo','Trung thực và trung thành','Phải chấp nhận không được làm theo ý mình']],b:'Phương án 3.',w:'“Em sẽ triển khai hết sức. Em xin ghi nhận rủi ro X; nếu chỉ số Y chạm mức Z, em báo anh ngay để điều chỉnh.”'},
+{t:'Gia đình và công việc cùng cần bạn một lúc',p:[['Vợ, con','Được ưu tiên khi thật sự cần'],['Sếp','Việc được xử lý'],['Bạn','Giữ chữ tín với cả hai bên']],c:'Cả hai bên đều chấp nhận được nếu được báo rõ.',o:[['Chọn công việc','Giữ việc','Gia đình tổn thương'],['Chọn gia đình rồi im lặng','Gia đình yên','Mất uy tín'],['Đánh giá mức khẩn cấp thật, minh bạch với cả hai, tìm người hoặc thời gian thay thế','Giữ được cả hai','Cần xử lý nhanh']],b:'Phương án 3. Khẩn cấp về sức khỏe, an toàn của gia đình luôn được ưu tiên.',w:'Với sếp: “Con em đang sốt cao, em cần đưa cháu đi khám. Em xử lý được X qua điện thoại, phần Y em nhờ anh Z, em cập nhật anh lúc W.” Với vợ: “Anh về ngay. Anh cần 10 phút gọi bàn giao.”'},
+{t:'Bạn thân xin vào công ty, nhưng chưa đủ năng lực',p:[['Bạn thân','Có việc làm'],['Bạn','Giữ tình bạn và uy tín'],['Công ty','Tuyển đúng người']],c:'Bạn thân cũng không muốn vào một chỗ mình làm không tốt.',o:[['Giới thiệu cho qua','Giữ lòng bạn','Mất uy tín nếu bạn làm không tốt'],['Từ chối giới thiệu','Giữ uy tín','Mất lòng'],['Nói thật yêu cầu, giới thiệu qua kênh chuẩn, không can thiệp kết quả','Công bằng cho tất cả','Bạn có thể buồn']],b:'Phương án 3.',w:'“Tao giới thiệu hồ sơ được, nhưng quyết định là của bên tuyển dụng, tao không can thiệp. Vị trí cần X, mày chuẩn bị thêm Y thì cơ hội cao hơn.”'},
+{t:'Bố mẹ hai bên đều muốn đón Tết',p:[['Bố mẹ hai bên','Được gần con cháu dịp Tết'],['Vợ chồng bạn','Công bằng, không ai phật lòng']],c:'Ai cũng muốn đại gia đình vui.',o:[['Chọn một bên','Đơn giản','Bên kia buồn'],['Chia ngày trong cùng một Tết','Công bằng','Di chuyển mệt'],['Luân phiên theo năm','Rõ ràng, dễ đoán','Một bên phải chờ năm sau']],b:'Vợ chồng thống nhất nguyên tắc trước (chia ngày hoặc luân phiên), báo sớm. Mỗi người tự nói với bố mẹ mình.',w:'“Năm nay vợ chồng con về nội mùng 1–2, ngoại mùng 3. Năm sau mình đổi lại ạ.”'},
+{t:'Cấp dưới thân thiết làm không đạt',p:[['Cấp dưới','Được hỗ trợ, giữ việc'],['Bạn','Công bằng với cả nhóm'],['Nhóm','Chuẩn mực chung được giữ']],c:'Người đó cũng muốn làm tốt.',o:[['Bỏ qua vì tình','Giữ quan hệ','Nhóm thấy bất công'],['Xử nặng để chứng tỏ công bằng','Rõ ràng','Tàn nhẫn với người thân'],['Tách tình và việc: nói thẳng chuẩn, hỗ trợ cụ thể, đặt hạn rõ','Công bằng và có tình','Cuộc nói chuyện khó']],b:'Phương án 3.',w:'“Anh quý em, nên anh nói thẳng: việc X chưa đạt chuẩn Y. Anh hỗ trợ Z. Đến ngày W mình đánh giá lại.”'},
+{t:'Đối tác mời ăn tối riêng hoặc tặng quà lớn trước khi ký',p:[['Đối tác','Gắn kết, tăng cơ hội ký'],['Bạn','Minh bạch, tránh xung đột lợi ích'],['Công ty','Quy trình sạch']],c:'Hai bên đều muốn hợp tác lâu dài.',o:[['Nhận lời','Giữ thiện cảm','Rủi ro xung đột lợi ích'],['Từ chối cứng','An toàn','Mất thiện cảm'],['Từ chối khéo, đề xuất gặp chính thức; hẹn mời lại sau khi ký','Minh bạch mà vẫn ấm áp','Cần lời lẽ khéo']],b:'Phương án 3.',w:'“Em rất trân trọng thiện ý. Để minh bạch cho cả hai bên trong giai đoạn này, mình gặp tại văn phòng nhé. Ký xong em mời anh một bữa.”'}],
+Q:[
+{n:'Làm rõ',d:'Hiểu đúng trước khi phản hồi. Dùng khi chỉ đạo mơ hồ, khi bạn sắp phản ứng.',q:['Ý anh/chị cụ thể là gì?','Anh/chị cho em một ví dụ được không?','Thành công trông như thế nào với anh/chị?','Hạn chót thật sự là khi nào?','Điều gì là bắt buộc, điều gì linh hoạt?','Em hiểu là X, đúng chưa ạ?']},
+{n:'Khơi mở',d:'Để người kia nói nhiều hơn và nói thật hơn.',q:['Còn gì nữa không?','Điều gì làm anh/chị băn khoăn nhất?','Nếu không bị giới hạn gì, anh/chị sẽ làm thế nào?','Chuyện này bắt đầu từ đâu?','Anh/chị đã thử những gì rồi?']},
+{n:'Thấu cảm',d:'Để người kia thấy được hiểu. Dùng với gia đình, với người đang căng thẳng.',q:['Chuyện đó chắc làm anh/chị mệt lắm?','Anh/chị đang cần được nghe hay cần góp ý?','Lúc đó anh/chị cảm thấy thế nào?','Điều gì quan trọng nhất với anh/chị trong chuyện này?','Mình có thể làm gì để anh/chị nhẹ hơn?']},
+{n:'Thách thức nhẹ',d:'Kiểm tra giả định mà không đối đầu. Dùng trong họp, khi phản biện cấp trên.',q:['Nếu giả định X sai thì sao?','Ai sẽ phản đối, và vì sao?','Mình đang dựa trên dữ liệu nào?','Cách này có thể thất bại theo kiểu nào?','Một năm nữa nhìn lại, mình có tiếc không?']},
+{n:'Hướng giải pháp',d:'Chuyển từ vấn đề sang hành động.',q:['Bước nhỏ nhất mình làm được ngay là gì?','Mình cần ai tham gia?','Anh/chị cần em hỗ trợ gì?','Nếu chọn 1 việc làm trước, đó là việc gì?','Mình chốt ai làm gì, khi nào?']},
+{n:'Tự vấn',d:'Hỏi chính mình trước khi nói. Đây là cửa vào của cái tâm.',q:['Mình đang muốn đúng, hay muốn tốt cho cả hai?','Mình đang ở trạng thái nào?','Nếu đổi vai, mình muốn được nói thế nào?','Điều mình sắp nói có qua được 5 cửa không?','Một bậc hiền nhân sẽ hỏi câu gì lúc này?']}],
+QAVOID:[['“Tại sao anh lại làm thế?” (nghe như buộc tội)','“Điều gì dẫn đến việc này?”'],['Câu hỏi dẫn dắt: “Anh không thấy là… à?”','Hỏi mở: “Anh thấy thế nào về…?”'],['Hỏi dồn nhiều câu một lúc','Hỏi 1 câu, chờ trả lời xong'],['Hỏi khi không định nghe câu trả lời','Chỉ hỏi khi sẵn sàng nghe hết']],
+NV:[
+['Tốc độ nói','Chậm hơn bình thường khi căng thẳng, và càng phải chậm khi đang hưng phấn','Nói nhanh, nói dồn'],
+['Khoảng lặng','Đếm 3 giây sau khi người kia nói xong rồi mới đáp','Ngắt lời, đáp ngay khi họ chưa dứt câu'],
+['Âm lượng, giọng','Hạ giọng khi người kia lên giọng','To tiếng để áp đảo'],
+['Ánh mắt','Nhìn vào người nói, nhất là khi họ kể chuyện quan trọng','Nhìn điện thoại, nhìn đi chỗ khác'],
+['Tư thế','Ngồi ngang tầm, hơi nghiêng về phía người nói, tay mở','Khoanh tay, ngả người ra sau, đứng nói với người đang ngồi (với con)'],
+['Điện thoại','Úp xuống hoặc cất đi khi nói chuyện quan trọng','Vừa nghe vừa lướt'],
+['Khoảng cách, đụng chạm','Với người lớn tuổi, cấp trên: giữ khoảng cách lễ phép','Vỗ vai cấp trên, người lớn tuổi'],
+['Tin nhắn','Đủ chủ ngữ, kính ngữ với người trên (“Dạ, em…”); tránh nhắn lúc khuya','“ok.” cụt lủn với người trên; viết hoa toàn bộ; nhắn khi đang bực']],
+LAWS:[['Thể diện','Không ai muốn bị sai trước mặt người khác, nhất là người trên','Khen trước đám đông, góp ý riêng. Phản biện bằng câu hỏi, không bằng câu khẳng định'],['Thứ bậc','Tuổi tác và chức vụ quyết định ai được nói trước, ai quyết','Để người trên nói trước và chốt sau cùng. Không vượt cấp nếu chưa báo cấp trực tiếp'],['Xưng hô','Xưng hô thể hiện khoảng cách và sự tôn trọng','Theo cách đối phương xưng trước. Chưa chắc thì xưng hô cao hơn một bậc. Đổi từ “anh/em” sang “tôi/anh” là tín hiệu quan hệ đang căng'],['Nói vòng trước, nói thẳng sau','Người lớn tuổi và cơ quan nhà nước quen hỏi thăm trước khi vào việc','1–2 phút hỏi thăm rồi mới vào việc. Riêng với CEO bận rộn: vào thẳng kết luận'],['Đọc không khí','Điều không nói ra cũng quan trọng như điều được nói','“Để anh xem” thường là chưa đồng ý. Im lặng không phải đồng ý. Hỏi lại riêng sau buổi gặp'],['Thời điểm','Cùng một câu, nói sai lúc thì thành sai','Tránh lúc đói, mệt, đang bực, trước giờ họp quan trọng, cuối ngày. Tin xấu nói sớm, tin tốt nói đúng lúc'],['Kênh','Kênh sai làm mất ý, hoặc tăng căng thẳng','Chuyện cảm xúc, bất đồng: gặp trực tiếp. Chốt việc, số liệu: văn bản. Không phê bình ai trong nhóm chat']],
+TT:[['1 · Vợ, con','Kết nối, an toàn cảm xúc','Rất cao, tích lũy lâu dài','Xin lỗi trong ngày'],['2 · Bố mẹ, họ hàng','Tôn trọng, hiếu thuận','Cao, khó nói lại','Hành động hơn lời nói'],['3 · Bạn thân','Tin cậy, bình đẳng','Trung bình','Nói thẳng, nhận lỗi'],['4 · Công việc','Rõ ràng, đáng tin, đúng vai','Cao với uy tín','Sửa bằng kết quả và thông tin'],['5 · Xã hội','Lịch sự, ngắn gọn','Thấp đến cao (khó lường)','Thường không có cơ hội sửa']]
+};
+
+</script>
+<script>
+{
+const {P,T,DIL,Q,QAVOID,NV,LAWS,TT,GATES}=window.D;
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pn=id=>(P.find(p=>p.id===id)||{}).n||'—';
+const tn=id=>(T.find(t=>t.id===id)||{}).n||'—';
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d');
+const st={tier:null,pat:null,q:''};
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'null')??d}catch(e){return d}};
+const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let log=load('bdgt-log-v1',[]),mine=load('bdgt-mine-v1',{}),notes=load('bdgt-notes-v1',{}),sits=load('bdgt-sit-v1',[]),dils=load('bdgt-dil-v1',[]);
+if(!Array.isArray(log))log=[];if(!Array.isArray(sits))sits=[];if(!Array.isArray(dils))dils=[];
+const save=()=>{put('bdgt-log-v1',log);put('bdgt-mine-v1',mine);put('bdgt-notes-v1',notes);put('bdgt-sit-v1',sits);put('bdgt-dil-v1',dils)};
+st.form=null;st.dform=null;let pendS=null;
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+$('#gates').innerHTML=GATES.map((g,i)=>`<div><b>${i+1}. ${g[0]}</b><span>${g[1]}</span></div>`).join('');
+function chips(){
+$('#cTier').innerHTML=T.map(t=>`<button class="chip${st.tier===t.id?' on':''}" data-t="${t.id}">${t.n}</button>`).join('');
+$('#cPat').innerHTML=`<button class="chip p${!st.pat?' on':''}" data-p="">Bình thường</button>`+P.map(p=>`<button class="chip p${st.pat===p.id?' on':''}" data-p="${p.id}">${p.n}</button>`).join('');
+}
+const has=v=>v&&v!=='—';
+const sitCard=(r,tag,ts)=>{const e=r.map(esc);return `<div class="card sit"><h3>${e[0]}${tag?`<span class="tag">${esc(tag)}</span>`:''}${ts?'<span class="tag my">của tôi</span>':''}</h3>${has(e[1])?`<div class="intent"><b>Ý định:</b> ${e[1]}</div>`:''}<dl>${has(e[2])?`<dt>Họ kỳ vọng</dt><dd>${e[2]}</dd>`:''}${has(e[3])?`<dt>Khi nào</dt><dd>${e[3]}</dd>`:''}${has(e[4])?`<dt>Nói</dt><dd class="say">${e[4]}</dd>`:''}${has(e[5])?`<dt>Nếu phản ứng xấu</dt><dd>${e[5]}</dd>`:''}${has(e[6])?`<dt>Tránh</dt><dd>${e[6]}</dd>`:''}</dl>${ts?`<p style="margin:8px 0 0"><button class="x" data-es="${ts}">Sửa</button><button class="x" data-ds="${ts}">Xóa</button></p>`:''}</div>`};
+const dilCard=(d,open)=>{const bi=d.bi??2;return `<details class="card"${open?' open':''}><summary>${esc(d.t)}${d.ts?' <span class="tag my">của tôi</span>':''}</summary>${d.p.length?`<div class="lab">Các bên và lợi ích thật</div><dl class="dl">${d.p.map(x=>`<dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd>`).join('')}</dl>`:''}${d.c?`<div class="intent" style="margin-top:10px"><b>Điểm chung:</b> ${esc(d.c)}</div>`:''}<div class="lab">Phương án</div>${d.o.map((o,i)=>o[0]?`<div class="opt${i===bi?' best':''}"><b>${i+1}. ${esc(o[0])}</b>${o[1]||o[2]?`<br><span class="note">Được:</span> ${esc(o[1])} · <span class="note">Mất:</span> ${esc(o[2])}`:''}</div>`:'').join('')}${d.b?`<div class="lab">Nên chọn</div><p style="margin:0">${esc(d.b)}</p>`:''}${d.w?`<div class="lab">Câu nói</div><p class="say" style="margin:0">${esc(d.w)}</p>`:''}${d.ts?`<p style="margin:10px 0 0"><button class="x" data-ed="${d.ts}">Sửa</button><button class="x" data-dd="${d.ts}">Xóa</button></p>`:''}</details>`};
+const FL=['Tên tình huống','Ý định tốt nhất (điều tốt cho cả hai bên)','Họ kỳ vọng gì','Khi nào nói','Nói thế nào','Nếu họ phản ứng xấu','Tránh'];
+function sitForm(s){const r=s?s.r:['','','','','','',''];const tt=s?s.t:(st.tier||'chung');return `<form class="card" id="sf" data-ts="${s?s.ts:''}"><h3>${s?'Sửa':'Thêm'} tình huống</h3><div class="lab">Tầng</div><select id="sfT">${T.map(t=>`<option value="${t.id}"${tt===t.id?' selected':''}>${t.n}</option>`).join('')}</select>${FL.map((l,i)=>`<div class="lab">${l}${i===0?' *':''}</div>${i===0?`<input id="sf0" value="${esc(r[0])}" required>`:`<textarea id="sf${i}">${esc(r[i])}</textarea>`}`).join('')}<p class="note">Trước khi lưu, soát lại 5 cửa. Dòng “Ý định” là phần quan trọng nhất.</p><p><button class="btn" type="submit">Lưu</button> <button class="btn g" type="button" id="sfX">Hủy</button></p></form>`}
+function dilForm(d){d=d||{t:'',p:[],c:'',o:[['','',''],['','',''],['','','']],bi:2,b:'',w:''};return `<form class="card" id="df" data-ts="${d.ts||''}"><h3>${d.ts?'Sửa':'Thêm'} tình huống khó</h3><div class="lab">Tình huống *</div><input id="dfT" value="${esc(d.t)}" required><div class="lab">Các bên và lợi ích thật (mỗi dòng một bên, dạng “Bên: lợi ích”)</div><textarea id="dfP" placeholder="Vợ: được tôn trọng">${esc(d.p.map(x=>x[0]+': '+x[1]).join('\n'))}</textarea><div class="lab">Điểm chung</div><input id="dfC" value="${esc(d.c)}">${[0,1,2].map(i=>`<div class="lab">Phương án ${i+1}</div><div class="row3"><input id="dfO${i}0" placeholder="Phương án" value="${esc(d.o[i]?.[0]||'')}"><input id="dfO${i}1" placeholder="Được" value="${esc(d.o[i]?.[1]||'')}"><input id="dfO${i}2" placeholder="Mất" value="${esc(d.o[i]?.[2]||'')}"></div>`).join('')}<div class="lab">Phương án nên chọn</div><select id="dfB">${[0,1,2].map(i=>`<option value="${i}"${(d.bi??2)===i?' selected':''}>Phương án ${i+1}</option>`).join('')}</select><div class="lab">Vì sao chọn</div><textarea id="dfR">${esc(d.b)}</textarea><div class="lab">Câu nói</div><textarea id="dfW">${esc(d.w)}</textarea><p><button class="btn" type="submit">Lưu</button> <button class="btn g" type="button" id="dfX">Hủy</button></p></form>`}
+function dilRender(){const ed=st.dform&&st.dform!=='new'?dils.find(x=>String(x.ts)===st.dform):null;$('#dilF').innerHTML=st.dform?dilForm(ed):'';$('#dil').innerHTML=[...dils].reverse().map(d=>dilCard(d,false)).join('')+DIL.map((d,i)=>dilCard(d,i===0&&!dils.length)).join('')}
+function mineBlock(t){
+const rules=mine[t.id]||[];
+return `<div class="mine"><div class="lab">Quy tắc của tôi</div>${rules.length?`<ul>${rules.map(r=>`<li>${esc(r.x)} <button class="x" data-rm="${t.id}|${r.ts}">xóa</button></li>`).join('')}</ul>`:'<p class="note" style="margin:4px 0">Chưa có. Thêm quy tắc rút từ trải nghiệm của bạn, hoặc từ nhật ký.</p>'}<div class="add"><input id="addR" placeholder="vd: Với anh X, gửi số liệu trước khi gặp"><button class="btn s" id="addB" data-t="${t.id}">Thêm</button></div><div class="lab">Người cụ thể ở tầng này</div><textarea id="note" data-t="${t.id}" placeholder="Tên, tính cách, điều họ coi trọng, điều làm họ phật lòng…">${esc(notes[t.id]||'')}</textarea></div>`;
+}
+function res(){
+let h='';const q=norm(st.q.trim());
+const p=P.find(x=>x.id===st.pat);
+if(p)h+=`<div class="stop"><h3>Dừng lại: ${p.n}</h3><dl><dt>Tín hiệu</dt><dd>${p.s}</dd><dt>Quy tắc dừng</dt><dd>${p.r}</dd><dt>Câu thay thế</dt><dd>${p.a}</dd><dt>Nhu cầu gốc</dt><dd>${p.need}</dd></dl></div>`;
+const tiers=st.tier?T.filter(t=>t.id===st.tier):T;
+if(st.tier){const t=tiers[0];const traps=p?t.tr.filter(x=>x[0]===p.id):t.tr;
+h+=`<div class="card"><h2>${t.n}</h2><p class="goal">${t.g}</p>${traps.length?'<div class="lab" style="margin-top:4px">Bẫy của bạn ở tầng này</div>'+traps.map(x=>`<p class="trap"><b>${pn(x[0])}:</b> ${x[1]}</p>`).join(''):''}${mineBlock(t)}</div>`}
+let n=0;const mq=r=>!q||norm(r.join(' ')).includes(q);
+for(const t of tiers){const my=sits.filter(x=>x.t===t.id&&mq(x.r)).reverse();const rows=t.s.filter(mq);n+=rows.length+my.length;h+=my.map(x=>sitCard(x.r,st.tier?'':t.n,x.ts)).join('')+rows.map(r=>sitCard(r,st.tier?'':t.n)).join('')}
+if(q){const ds=dils.concat(DIL).filter(d=>norm(JSON.stringify(d)).includes(q));n+=ds.length;h+=ds.map(d=>dilCard(d,false)).join('')}
+if(st.form){const ed=st.form!=='new'?sits.find(x=>String(x.ts)===st.form):null;h=sitForm(ed)+h}
+if(!n)h+=`<div class="empty">Chưa có tình huống phù hợp. Ghi lại vào nhật ký, rồi thêm thành quy tắc của bạn.</div>`;
+else if(!st.tier&&!q)h=`<p class="note">Chọn một người ở trên để xem mục tiêu, bẫy và quy tắc riêng của tầng đó. Đang hiển thị tất cả ${n} tình huống.</p>`+h;
+$('#res').innerHTML=h;
+}
+const toRes=()=>{if(innerWidth<860)$('#res').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})};
+$('#cTier').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;st.tier=st.tier===b.dataset.t?null:b.dataset.t;chips();res();toRes()});
+$('#cPat').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;st.pat=b.dataset.p||null;chips();res();toRes()});
+$('#q').addEventListener('input',e=>{st.q=e.target.value;res()});
+$('#res').addEventListener('click',e=>{
+const a=e.target.closest('#addB');if(a){const v=$('#addR').value.trim();if(!v)return;(mine[a.dataset.t]=mine[a.dataset.t]||[]).push({ts:Date.now(),x:v});save();res();return}
+const r=e.target.closest('[data-rm]');if(r){const [t,ts]=r.dataset.rm.split('|');mine[t]=(mine[t]||[]).filter(x=>String(x.ts)!==ts);save();res();return}
+if(e.target.closest('#sfX')){st.form=null;res();return}
+const es=e.target.closest('[data-es]');if(es){st.form=es.dataset.es;res();$('#sf').scrollIntoView({block:'start'});return}
+const ds=e.target.closest('[data-ds]');if(ds){if(pendS!==ds.dataset.ds){pendS=ds.dataset.ds;ds.textContent='Bấm lần nữa để xóa';return}sits=sits.filter(x=>String(x.ts)!==pendS);pendS=null;save();res()}});
+$('#res').addEventListener('submit',e=>{if(e.target.id!=='sf')return;e.preventDefault();const r=FL.map((_,i)=>$('#sf'+i).value.trim());const t=$('#sfT').value;const ts=e.target.dataset.ts;if(ts){const x=sits.find(z=>String(z.ts)===ts);if(x){x.t=t;x.r=r}}else sits.push({ts:Date.now(),t,r});save();st.form=null;st.tier=t;chips();res();$('#res').scrollIntoView({block:'start'})});
+$('#addSit').addEventListener('click',()=>{st.form='new';res();$('#sf').scrollIntoView({block:'start'})});
+$('#addDil').addEventListener('click',()=>{st.dform='new';dilRender();$('#df').scrollIntoView({block:'start'})});
+$('#tinh-huong-kho').addEventListener('click',e=>{
+if(e.target.closest('#dfX')){st.dform=null;dilRender();return}
+const ed=e.target.closest('[data-ed]');if(ed){e.preventDefault();st.dform=ed.dataset.ed;dilRender();$('#df').scrollIntoView({block:'start'});return}
+const dd=e.target.closest('[data-dd]');if(dd){e.preventDefault();if(pendS!==dd.dataset.dd){pendS=dd.dataset.dd;dd.textContent='Bấm lần nữa để xóa';return}dils=dils.filter(x=>String(x.ts)!==pendS);pendS=null;save();dilRender()}});
+$('#tinh-huong-kho').addEventListener('submit',e=>{if(e.target.id!=='df')return;e.preventDefault();
+const d={t:$('#dfT').value.trim(),p:$('#dfP').value.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const i=l.indexOf(':');return i>0?[l.slice(0,i).trim(),l.slice(i+1).trim()]:[l,'']}),c:$('#dfC').value.trim(),o:[0,1,2].map(i=>[0,1,2].map(j=>$(`#dfO${i}${j}`).value.trim())),bi:+$('#dfB').value,b:$('#dfR').value.trim(),w:$('#dfW').value.trim()};
+const ts=e.target.dataset.ts;if(ts){const x=dils.find(z=>String(z.ts)===ts);if(x)Object.assign(x,d)}else dils.push({ts:Date.now(),...d});save();st.dform=null;dilRender();$('#tinh-huong-kho').scrollIntoView({block:'start'})});
+$('#res').addEventListener('keydown',e=>{if(e.target.id==='addR'&&e.key==='Enter'){e.preventDefault();$('#addB').click()}});
+$('#res').addEventListener('input',e=>{if(e.target.id==='note'){notes[e.target.dataset.t]=e.target.value;save()}});
+dilRender();
+$('#qs').innerHTML=Q.map(g=>`<div class="card"><h3>${g.n}</h3><p class="note" style="margin:0">${g.d}</p><ul class="ql">${g.q.map(x=>`<li class="say">${x}</li>`).join('')}</ul></div>`).join('');
+$('#qav').innerHTML=QAVOID.map(r=>`<tr><td>${r[0]}</td><td class="say">${r[1]}</td></tr>`).join('');
+$('#pats').innerHTML=P.map(p=>`<div class="card"><h3 style="color:var(--acc)">${p.n}</h3><dl class="dl"><dt>Trigger</dt><dd>${p.t}</dd><dt>Tín hiệu sớm</dt><dd>${p.s}</dd><dt>Quy tắc dừng</dt><dd><b>${p.r}</b></dd><dt>Câu thay thế</dt><dd class="say">${p.a}</dd><dt>Nhu cầu gốc</dt><dd>${p.need}</dd><dt>Đáp ứng lành mạnh</dt><dd>${p.h}</dd></dl><div class="intent" style="margin-top:10px"><b>Góc nhìn chuyển hóa:</b> ${p.v}</div></div>`).join('')+`<div class="card"><h3>Lưu ý về hưng phấn quá mức</h3><p style="margin:0;font-size:15px">Nếu nó kéo dài nhiều ngày và đi kèm ngủ ít mà vẫn không mệt, suy nghĩ chạy liên tục, chi tiêu hoặc quyết định bốc đồng, thì nên gặp chuyên gia để được đánh giá.</p></div>`;
+$('#gatesT').innerHTML=GATES.map((g,i)=>`<tr><td><b>${i+1}. ${g[0]}</b></td><td>${g[1]}</td><td>${g[2]}</td></tr>`).join('');
+$('#laws').innerHTML=LAWS.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+$('#nv').innerHTML=NV.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+$('#tiersT').innerHTML=TT.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+$('#ft').innerHTML=T.map(t=>`<option value="${t.id}">${t.n}</option>`).join('');
+$('#fp').innerHTML=P.map(p=>`<option value="${p.id}">${p.n}</option>`).join('')+'<option value="ok">Xử lý tốt</option>';
+function list(){
+const L=[...log].sort((a,b)=>(b.d||'').localeCompare(a.d||'')||b.ts-a.ts);
+$('#cnt').textContent=log.length;
+$('#list').innerHTML=L.length?L.map(e=>`<div class="card"><div class="meta">${esc(e.d)} · ${esc(tn(e.t))} · ${e.p==='ok'?'Xử lý tốt':esc(pn(e.p))}${e.s?' · '+esc(e.s):''}</div>${e.w?`<p style="margin:6px 0"><b>Đã nói/làm:</b> ${esc(e.w)}</p>`:''}${e.i?`<p style="margin:6px 0"><b>Tác động:</b> ${esc(e.i)}</p>`:''}${e.sh?`<p style="margin:6px 0" class="say"><b>Lẽ ra nên:</b> ${esc(e.sh)}</p>`:''}${e.l?`<p style="margin:6px 0"><b>Bài học:</b> ${esc(e.l)}</p>`:''}${e.l?`<button class="x" data-rule="${e.ts}">Biến thành quy tắc</button>`:''}<button class="x" data-del="${e.ts}">Xóa</button></div>`).join(''):`<div class="empty">Chưa có sự cố nào. Ghi dòng đầu tiên ngay sau lần nói chưa đúng tiếp theo, chỉ mất 60 giây.</div>`;
+}
+let pend=null;
+$('#list').addEventListener('click',e=>{
+const u=e.target.closest('[data-rule]');if(u){const x=log.find(z=>String(z.ts)===u.dataset.rule);if(x){(mine[x.t]=mine[x.t]||[]).push({ts:Date.now(),x:x.l});save();$('#lmsg').textContent=`Đã thêm vào “Quy tắc của tôi” ở tầng ${tn(x.t)}.`}return}
+const b=e.target.closest('[data-del]');if(!b)return;if(pend!==b.dataset.del){pend=b.dataset.del;b.textContent='Bấm lần nữa để xóa';return}log=log.filter(x=>String(x.ts)!==pend);pend=null;save();all()});
+$('#f').addEventListener('submit',e=>{e.preventDefault();log.push({ts:Date.now(),d:$('#fd').value||today(),t:$('#ft').value,p:$('#fp').value,s:$('#fs').value.trim(),w:$('#fw').value.trim(),i:$('#fi').value.trim(),sh:$('#fsh').value.trim(),l:$('#fl').value.trim()});save();['#fs','#fw','#fi','#fsh','#fl'].forEach(s=>$(s).value='');$('#lmsg').textContent='Đã lưu.';all()});
+$('#toLog').addEventListener('click',()=>{if(st.tier)$('#ft').value=st.tier;if(st.pat)$('#fp').value=st.pat;location.hash='nhat-ky'});
+function sum(){
+const d7=new Date();d7.setHours(0,0,0,0);d7.setDate(d7.getDate()-6);
+const pd=s=>{const [y,m,d]=(s||'').split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
+const bad=log.filter(e=>e.p!=='ok');
+$('#k7').textContent=bad.filter(e=>pd(e.d)>=d7).length;$('#kOk').textContent=log.length-bad.length;
+const c={};let mx=0,top=null;
+for(const e of bad){const k=e.p+'|'+e.t;c[k]=(c[k]||0)+1;if(c[k]>mx){mx=c[k];top=e}}
+$('#focus').textContent=top&&bad.length>=3?`${pn(top.p)} × ${tn(top.t)} (${mx} lần)`:'Cần ít nhất 3 sự cố';
+$('#hm').innerHTML=`<thead><tr><th>Kiểu phản ứng</th>${T.map(t=>`<th>${t.n}</th>`).join('')}<th>Tổng</th></tr></thead><tbody>`+P.map(p=>{let s=0;const tds=T.map(t=>{const v=c[p.id+'|'+t.id]||0;s+=v;const r=v/Math.max(mx,1);return `<td class="n" style="background:${v?`color-mix(in srgb,var(--acc) ${Math.round(15+70*r)}%,transparent)`:'transparent'};${r>.6?'color:#fff':''}">${v||''}</td>`}).join('');return `<tr><td>${p.n}</td>${tds}<td><b>${s||''}</b></td></tr>`}).join('')+'</tbody>';
+}
+function all(){list();sum()}
+const copy=txt=>{const m=$('#msg');const fb=()=>{$('#io').value=txt;$('#io').select();m.textContent='Không sao chép tự động được. Dữ liệu đã đặt trong ô bên dưới, hãy tự sao chép.'};try{navigator.clipboard.writeText(txt).then(()=>m.textContent='Đã sao chép.',fb)}catch(e){fb()}};
+$('#cpJ').addEventListener('click',()=>copy(JSON.stringify({v:3,log,mine,notes,sits,dils})));
+$('#cpC').addEventListener('click',()=>{const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';copy(['Ngày,Tầng,Kiểu phản ứng,Tình huống,Đã nói/làm,Tác động,Lẽ ra nên,Bài học'].concat(log.map(e=>[e.d,tn(e.t),e.p==='ok'?'Xử lý tốt':pn(e.p),e.s,e.w,e.i,e.sh,e.l].map(q).join(','))).join('\n'))});
+$('#imp').addEventListener('click',()=>{try{let a=JSON.parse($('#io').value);let L=Array.isArray(a)?a:a&&Array.isArray(a.log)?a.log:null;if(!L)throw 0;const ids=new Set(log.map(x=>x.ts));let k=0;for(const x of L){if(x&&x.ts&&!ids.has(x.ts)){log.push({ts:x.ts,d:String(x.d||''),t:String(x.t||''),p:String(x.p||''),s:String(x.s||''),w:String(x.w||''),i:String(x.i||''),sh:String(x.sh||''),l:String(x.l||'')});k++}}
+if(!Array.isArray(a)){for(const [t,rs] of Object.entries(a.mine||{})){if(!Array.isArray(rs))continue;const have=new Set((mine[t]||[]).map(r=>r.ts));mine[t]=(mine[t]||[]).concat(rs.filter(r=>r&&r.ts&&!have.has(r.ts)).map(r=>({ts:r.ts,x:String(r.x||'')})))}for(const [t,v] of Object.entries(a.notes||{}))if(!notes[t])notes[t]=String(v);
+const hs=new Set(sits.map(x=>x.ts));for(const x of (Array.isArray(a.sits)?a.sits:[]))if(x&&x.ts&&!hs.has(x.ts)&&Array.isArray(x.r))sits.push({ts:x.ts,t:String(x.t||'chung'),r:FL.map((_,i)=>String(x.r[i]??''))});
+const hd=new Set(dils.map(x=>x.ts));for(const x of (Array.isArray(a.dils)?a.dils:[]))if(x&&x.ts&&!hd.has(x.ts))dils.push({ts:x.ts,t:String(x.t||''),p:(Array.isArray(x.p)?x.p:[]).map(y=>[String(y?.[0]??''),String(y?.[1]??'')]),c:String(x.c||''),o:[0,1,2].map(i=>[0,1,2].map(j=>String(x.o?.[i]?.[j]??''))),bi:[0,1,2].includes(x.bi)?x.bi:2,b:String(x.b||''),w:String(x.w||'')})}
+save();all();res();dilRender();$('#msg').textContent=`Đã nhập ${k} sự cố.`}catch(e){$('#msg').textContent='Dữ liệu không hợp lệ. Hãy dán đúng nội dung từ nút Sao chép bản sao lưu.'}});
+const views=['tra-cuu','tinh-huong-kho','cau-hoi','phan-ung','nen-tang','nhat-ky','tong-ket'];
+function view(){const v=location.hash.slice(1);const cur=views.includes(v)?v:'tra-cuu';document.querySelectorAll('main>section').forEach(s=>s.classList.toggle('on',s.id===cur));document.querySelectorAll('#nav a').forEach(a=>{a.classList.toggle('on',a.dataset.v===cur);if(a.dataset.v===cur)a.scrollIntoView({block:'nearest',inline:'nearest'})});if(cur==='tong-ket')sum()}
+window.addEventListener('hashchange',view);
+$('#fd').value=today();
+chips();res();all();view();
+}
+</script>
+</body>
+</html>
