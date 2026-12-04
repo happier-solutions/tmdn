@@ -1,0 +1,172 @@
+---
+import { areas, commitments, models, readiness, statuses } from './priorities';
+---
+
+<life-management>
+	<header class="intro">
+		<div>
+			<h1>Quản trị cuộc đời</h1>
+			<p>Ghi lại việc cần làm trong chín khía cạnh và chọn việc đáng ưu tiên.</p>
+		</div>
+		<button class="primary" type="button" data-add hidden>Thêm công việc</button>
+	</header>
+	<noscript><p>Bật JavaScript để sử dụng bảng công việc.</p></noscript>
+	<div data-board hidden>
+		<fieldset class="model-picker">
+			<legend>Cách xem ưu tiên</legend>
+			{Object.entries(models).map(([key, model]) => (
+				<label><input type="radio" name="priority-view" value={key} checked={key === 'impact'} /><span>{model.label}</span></label>
+			))}
+		</fieldset>
+		<p class="secondary" data-model-hint>{models.impact.hint}</p>
+		<div class="filters">
+			<label>Tìm công việc<input type="search" data-search placeholder="Tên việc hoặc ghi chú" /></label>
+			<label>Khía cạnh
+				<select data-area-filter>
+					<option value="">Tất cả khía cạnh</option>
+					{Object.entries(areas).map(([key, [label]]) => <option value={key}>{label}</option>)}
+				</select>
+			</label>
+			<label>Trạng thái
+				<select data-status-filter>
+					<option value="">Tất cả trạng thái</option>
+					{Object.entries(statuses).map(([key, label]) => <option value={key}>{label}</option>)}
+				</select>
+			</label>
+			<label>Sắp xếp trong nhóm
+				<select data-sort>
+					<option value="priority">Theo tác động và công sức</option>
+					<option value="due">Hạn gần trước</option>
+					<option value="title">Tên từ A đến Z</option>
+				</select>
+			</label>
+		</div>
+		<p class="secondary" role="status" data-count></p>
+		<div class="groups">
+			{models.impact.groups.map((label) => (
+				<section data-group>
+					<h2>{label}</h2>
+					<p class="secondary" data-empty>Chưa có công việc trong nhóm này.</p>
+					<ul></ul>
+				</section>
+			))}
+		</div>
+		<section class="backup" aria-labelledby="life-backup-title">
+			<h2 id="life-backup-title">Sao lưu dữ liệu</h2>
+			<p class="secondary">Công việc được lưu trong trình duyệt này. Tải bản sao để chuyển sang thiết bị khác hoặc khôi phục khi cần.</p>
+			<div class="actions">
+				<button type="button" data-export>Tải bản sao JSON</button>
+				<button type="button" data-import>Khôi phục từ tệp</button>
+				<input type="file" accept=".json,application/json" data-backup-file hidden />
+			</div>
+			<p class="secondary" role="status" data-storage-message></p>
+		</section>
+	</div>
+
+	<dialog aria-labelledby="life-editor-title">
+		<form>
+			<h2 id="life-editor-title">Thêm công việc</h2>
+			<label>Tên công việc<input name="title" required maxlength="140" autofocus /></label>
+			<p class="secondary" data-example></p>
+			<div class="editor-grid">
+				<label>Khía cạnh
+					<select name="area" required>
+						{Object.entries(areas).map(([key, [label]]) => <option value={key}>{label}</option>)}
+					</select>
+				</label>
+				<label>Trạng thái
+					<select name="status" required>
+						{Object.entries(statuses).map(([key, label]) => <option value={key}>{label}</option>)}
+					</select>
+				</label>
+				<label>Mức tác động (1–5)<input type="number" name="impact" min="1" max="5" value="3" required /></label>
+				<label>Công sức (1–5)<input type="number" name="effort" min="1" max="5" value="3" required /></label>
+				<label class="check"><input type="checkbox" name="important" /> Quan trọng</label>
+				<label class="check"><input type="checkbox" name="urgent" /> Khẩn cấp</label>
+				<label>Mức cam kết MoSCoW
+					<select name="commitment" required>
+						{Object.entries(commitments).map(([key, label]) => <option value={key} selected={key === 'should'}>{label}</option>)}
+					</select>
+				</label>
+				<label>Hành động tiếp theo theo GTD
+					<select name="readiness" required>
+						{Object.entries(readiness).map(([key, label]) => <option value={key}>{label}</option>)}
+					</select>
+				</label>
+				<label>Hạn chót<input type="date" name="due" /></label>
+			</div>
+			<label>Ghi chú<textarea name="notes" rows="3" maxlength="2000"></textarea></label>
+			<p class="secondary" role="status" data-editor-message></p>
+			<div class="actions">
+				<button class="primary" type="submit">Lưu công việc</button>
+				<button type="button" data-cancel>Hủy</button>
+				<button type="button" data-delete hidden>Xóa công việc</button>
+			</div>
+		</form>
+	</dialog>
+
+	<template>
+		<li class="task">
+			<h3></h3>
+			<p class="secondary" data-task-meta></p>
+			<p class="notes" data-notes></p>
+			<div class="actions">
+				<button type="button" data-edit>Sửa</button>
+				<button type="button" data-complete></button>
+			</div>
+		</li>
+	</template>
+</life-management>
+
+<script>
+	import './board';
+</script>
+
+<style>
+	life-management { display: block; font-size: 1rem; }
+	.intro, .actions, .model-picker { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+	.intro { justify-content: space-between; padding-bottom: 1.5rem; border-bottom: 1px solid var(--text); }
+	.intro h1 { font-size: clamp(2.5rem, 1.75rem + 3.5vw, 4.5rem); }
+	p { margin: 0; }
+	.secondary { color: var(--text-2); font-size: 0.875rem; }
+	.secondary:empty { display: none; }
+	.model-picker { border: 0; margin: 1.5rem 0 0.5rem; padding: 0; }
+	legend { padding: 0 0 0.5rem; }
+	.model-picker label { display: flex; align-items: center; gap: 0.375rem; min-height: 2.75rem; border: 1px solid var(--border); padding: 0 0.625rem; cursor: pointer; }
+	.model-picker label:has(:checked) { border-color: var(--bamboo); background: var(--wash); color: var(--bamboo-dark); }
+	.filters, .editor-grid, .groups { display: grid; gap: 1rem; }
+	.filters { grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); margin: 1.5rem 0 0.75rem; }
+	.groups { gap: 0; margin-top: 0.75rem; border: 1px solid var(--border); }
+	.groups section { min-width: 0; padding: 1.25rem; }
+	.groups section + section { border-top: 1px solid var(--border); }
+	.groups h2, .backup h2 { font-size: 1.5rem; }
+	.groups ul { list-style: none; padding: 0; margin: 0; }
+	.task { border-top: 1px solid var(--border); padding-block: 0.75rem; }
+	.task h3 { overflow-wrap: anywhere; margin-bottom: 0.25rem; }
+	.task .actions, .backup .actions { margin-top: 0.5rem; }
+	.notes { white-space: pre-wrap; overflow-wrap: anywhere; }
+	.backup { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--text); }
+	.backup [role="status"] { margin-top: 0.5rem; }
+	button, input, select, textarea { box-sizing: border-box; font: inherit; }
+	button, input:not([type="radio"], [type="checkbox"]), select, textarea {
+		min-height: 2.75rem; border: 1px solid var(--border); background: var(--surface); color: var(--text); padding: 0.375rem 0.625rem;
+	}
+	input, select, textarea { min-width: 0; max-width: 100%; }
+	input[type="radio"], input[type="checkbox"] { accent-color: var(--bamboo); }
+	button { cursor: pointer; }
+	button:hover { border-color: var(--bamboo); }
+	.primary { background: var(--ink); border-color: var(--ink); color: var(--on-ink); }
+	.primary:hover { background: #383e33; }
+	:where(button, input, select, textarea):focus-visible { outline: 2px solid var(--bamboo); outline-offset: 2px; }
+	:where(.filters, form) label { display: grid; gap: 0.25rem; font-size: 0.875rem; }
+	.editor-grid .check { display: flex; min-height: 2.75rem; align-items: center; gap: 0.5rem; }
+	dialog { box-sizing: border-box; width: min(38rem, calc(100% - 2rem)); max-height: calc(100dvh - 2rem); overflow: auto; background: var(--bg); color: var(--text); border: 1px solid var(--border); padding: 1.25rem; }
+	dialog::backdrop { background: color-mix(in srgb, var(--ink) 55%, transparent); }
+	form { display: grid; gap: 0.75rem; }
+	form h2 { margin: 0; }
+	@media (min-width: 40rem) {
+		.groups, .editor-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+		.groups section:nth-child(2) { border-top: 0; }
+		.groups section:nth-child(even) { border-left: 1px solid var(--border); }
+	}
+</style>
