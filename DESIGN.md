@@ -92,6 +92,8 @@ Headings use `text-wrap: balance`; `.prose` paragraphs, list items and quotes us
 
 - Life management (`/quan-tri-cuoc-doi/`): wide dashboard with a progress summary, nine area filters, a task list and four priority views. The board uses the site typography and paper colors with separate colors for status and area indicators. Native dialogs handle editing and JSON backup.
 
+- The management handbook (/so-tay-quan-tri/) and communication map (/ban-do-giao-tiep/) use the same site header, theme switch, and wide layout as life management. Each tool keeps its local tabs and styles in its own content container.
+
 ## Shapes
 
 - Rules: `1px solid var(--border)` hairlines, `1px solid var(--text)` section breaks. Left bars: `3px solid var(--gold)`.

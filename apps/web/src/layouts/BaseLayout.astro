@@ -10,6 +10,7 @@ interface Props {
 	title?: string;
 	description: string;
 	image?: string;
+	favicon?: string;
 	type?: 'website' | 'article';
 	/** Widens `main` to the header's width, for a layout with side columns. */
 	wide?: boolean;
@@ -22,7 +23,7 @@ interface Props {
 	noindex?: boolean;
 }
 
-const { title, description, image, type, wide, jsonLd, published, modified, noindex } = Astro.props;
+const { title, description, image, favicon, type, wide, jsonLd, published, modified, noindex } = Astro.props;
 // Search results cut titles at about 60 characters, so a long one drops the site name.
 const TITLE_MAX = 60;
 const withSite = `${title} · ${SITE_NAME}`;
@@ -32,7 +33,8 @@ const fullTitle = !title ? SITE_SEO_TITLE : withSite.length <= TITLE_MAX ? withS
 <!doctype html>
 <html lang="vi">
 	<head>
-		<BaseHead title={fullTitle} {description} {image} {type} {jsonLd} {published} {modified} {noindex} />
+		<BaseHead title={fullTitle} {description} {image} {favicon} {type} {jsonLd} {published} {modified} {noindex} />
+		<slot name="head" />
 	</head>
 	<body>
 		<a class="skip-link" href="#main">Bỏ qua, đến nội dung chính</a>

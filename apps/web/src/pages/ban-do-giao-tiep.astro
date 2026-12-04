@@ -1,101 +1,22 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bản đồ giao tiếp · Tư Mã Đại Nhân</title>
-<link rel="canonical" href="https://tumadainhan.com/ban-do-giao-tiep/">
-<meta name="description" content="Bản tra cứu tình huống giao tiếp, năm cửa lời nói và nhật ký cá nhân.">
-<link rel="shortcut icon" href="/ban-do-giao-tiep/favicon.svg?v=20261203-2" type="image/svg+xml">
-<link rel="icon" href="/ban-do-giao-tiep/favicon.svg?v=20261203-2" type="image/svg+xml" sizes="any">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Newsreader:wght@400&display=swap" rel="stylesheet">
-<style>
-/* VOICE: calm, personal, practical — a pocket field guide used seconds before speaking
-   IDEA: a traffic-signal card: pick who + your state, pass the 5 gates, get the stop rule and the right words
-   PICTURE: the working lookup itself — gates strip, chips, red stop card, situation cards
-   COLOUR and TYPE: white / deep ink, signal red for stop rules, slate blue for words to say; Be Vietnam Pro
-   LAYOUT: controls column + results; stacks under 860px and scrolls to results after a pick */
-:root{color-scheme:light dark;--bg:light-dark(#fbfaf8,#121317);--ink:light-dark(#16181d,#ecebe8);--mut:light-dark(#5d6170,#a3a6b0);--line:light-dark(#e4e2dd,#2a2d35);--card:light-dark(#fff,#1a1c22);--acc:light-dark(#c8392f,#ff6b5f);--sup:light-dark(#2f5d8a,#86b6e6);--soft:light-dark(#f3f1ec,#20232a);--gold:light-dark(#8a6a1f,#e0c072)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
-header{padding:22px max(4vw,16px) 0;max-width:1240px;margin:auto}
-h1{font-size:clamp(26px,4vw,36px);line-height:1.05;margin:0 0 4px;font-weight:800;text-wrap:balance}
-.sub{color:var(--mut);margin:0 0 14px;font-size:15px}
-nav{display:flex;gap:2px;overflow-x:auto;border-bottom:1px solid var(--line);scrollbar-width:none}
-nav a{flex:none;padding:10px 12px;color:var(--mut);text-decoration:none;font-weight:500;border-bottom:3px solid transparent;min-height:44px;display:flex;align-items:center;white-space:nowrap}
-nav a.on{color:var(--ink);border-color:var(--acc)}
-main{max-width:1240px;margin:auto;padding:18px max(4vw,16px) 60px}
-section{display:none}section.on{display:block}
-.grid{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:28px;align-items:start}
-@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr);gap:18px}}
-.ctl{position:sticky;top:12px}@media(max-width:860px){.ctl{position:static}}
-h2{font-size:22px;line-height:1.2;margin:0 0 10px}
-h3{font-size:17px;margin:0 0 6px;line-height:1.3}
-.lab{font-size:13px;color:var(--mut);font-weight:500;margin:14px 0 6px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 13px;font:inherit;font-size:14px;cursor:pointer;min-height:40px}
-.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.chip.p.on{background:var(--acc);border-color:var(--acc);color:#fff}
-input,select,textarea{font:inherit;font-size:16px;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
-textarea{min-height:64px;resize:vertical}
-:focus-visible{outline:3px solid var(--sup);outline-offset:2px}
-.btn{font:inherit;font-weight:700;border:0;border-radius:10px;padding:11px 16px;min-height:44px;cursor:pointer;background:var(--ink);color:var(--bg)}
-.btn.g{background:var(--soft);color:var(--ink)}.btn.r{background:var(--acc);color:#fff}.btn.s{padding:8px 12px;min-height:38px;font-size:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px}
-.gates{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:18px}
-.gates div{background:var(--card);padding:10px 12px}
-.gates b{display:block;color:var(--gold);font-size:14px}.gates span{font-size:13px;color:var(--mut);line-height:1.4;display:block}
-@media(max-width:760px){.gates{grid-template-columns:repeat(2,minmax(0,1fr))}.gates div:first-child{grid-column:1/-1}.gates span{display:none}}
-.stop{background:var(--acc);color:#fff;border-radius:14px;padding:18px 20px;margin-bottom:14px}
-.stop h3{font-size:19px}.stop dl{display:grid;grid-template-columns:8em 1fr;gap:4px 12px;margin:8px 0 0}
-.stop dt{opacity:.85;font-size:14px}.stop dd{margin:0;font-weight:500}
-.goal{border-left:4px solid var(--sup);padding:4px 0 4px 14px;margin:0 0 12px}
-.trap{font-size:15px;margin:6px 0}.trap b{color:var(--acc)}
-.sit dl,.dl{display:grid;grid-template-columns:8em 1fr;gap:5px 12px;margin:8px 0 0;font-size:15px}
-.sit dt,.dl dt{color:var(--mut)}.sit dd,.dl dd{margin:0}
-.intent{background:var(--soft);border-radius:8px;padding:6px 10px;font-size:15px;margin:6px 0 2px}
-.intent b{color:var(--gold);font-weight:700}
-.say{font-weight:500;color:var(--sup)}
-.tag{display:inline-block;font-size:12px;background:var(--soft);border-radius:6px;padding:2px 8px;color:var(--mut);margin-left:6px;vertical-align:2px;font-weight:500}
-.cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px}
-table{border-collapse:collapse;width:100%;font-size:15px}
-th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:13px;color:var(--mut);font-weight:500}
-.hm td,.hm th{text-align:center}.hm td:first-child,.hm th:first-child{text-align:left}
-.hm td.n{font-weight:700;border-radius:6px}
-.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
-.empty{color:var(--mut);padding:24px;text-align:center;border:1px dashed var(--line);border-radius:14px}
-.log .card{font-size:15px}.meta{color:var(--mut);font-size:13px}
-.x{background:none;border:0;color:var(--mut);cursor:pointer;font:inherit;font-size:13px;text-decoration:underline;min-height:32px;padding:0 6px 0 0}
-.big{font-size:clamp(34px,6vw,52px);font-weight:800;line-height:1}
-.note{font-size:13px;color:var(--mut)}
-.scroll{overflow-x:auto}
-.mine li{margin:4px 0}.mine ul{margin:6px 0;padding-left:20px}
-.add{display:flex;gap:8px;margin-top:6px}.add input{flex:1}
-.opt{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:6px 0;font-size:15px}
-.opt.best{border-color:var(--sup);background:color-mix(in srgb,var(--sup) 8%,transparent)}
-.ql{margin:8px 0 0;padding-left:20px}.ql li{margin:5px 0}
-details.card summary{cursor:pointer;font-weight:700;font-size:17px;list-style:none;min-height:28px}
-details.card summary::after{content:"+";float:right;color:var(--mut)}details.card[open] summary::after{content:"–"}
-h2.sec{margin-top:30px}
-.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}@media(max-width:600px){.row3{grid-template-columns:minmax(0,1fr)}}
-.tag.my{background:color-mix(in srgb,var(--gold) 18%,transparent);color:var(--gold)}
-form.card{border-color:var(--gold)}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.stop dl,.sit dl,.dl{grid-template-columns:1fr;gap:0 0}.sit dt,.dl dt,.stop dt{margin-top:6px;font-size:13px}}
-@media(prefers-reduced-motion:no-preference){.stop{animation:in .25s ease-out}@keyframes in{from{opacity:.4;transform:translateY(-4px)}}}
-:root{--bg:light-dark(#f5f2ea,#171814);--ink:light-dark(#242720,#e6e3da);--mut:light-dark(#6b6a63,#a6a49b);--line:light-dark(#dcd8ce,#36372f);--card:light-dark(#faf9f5,#1f201b);--acc:light-dark(#8c302b,#a84238);--sup:light-dark(#3f6549,#b3d0a5);--soft:light-dark(#ede9df,#25261f);--gold:light-dark(#795719,#e0c072)}
-h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:400}h1{font-size:clamp(32px,5vw,48px)}.card,.chip,.btn,input,select,textarea,.gates,.stop,.intent,.tag,.opt,.empty{border-radius:0}.chip.p.on,.btn.r,.stop{background:#8c302b;color:#fff}.trap b{color:light-dark(#8c302b,#ed9c91)}.home-link{display:inline-block;color:var(--sup);font-size:14px;margin-bottom:20px;text-decoration:none}.home-link:hover{text-decoration:underline}.brand-line{display:flex;align-items:center;gap:14px}.brand-mark{width:48px;height:48px;flex:none;color:light-dark(#8c302b,#d98a80)}.eyebrow{font-size:12px;color:var(--sup);letter-spacing:.08em;text-transform:uppercase;font-weight:600}.gates b{color:var(--gold)}.stop dt{opacity:1}.say{font-weight:600}
-</style>
-<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
-</head>
-<body>
-<script>try{const s=localStorage.getItem('color-scheme');if(s==='light'||s==='dark')document.documentElement.dataset.theme=s}catch(e){}</script>
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/communication-map.css';
+---
+
+<BaseLayout
+	title="Bản đồ giao tiếp"
+	description="Bản tra cứu tình huống giao tiếp, năm cửa lời nói và nhật ký cá nhân."
+	favicon="/ban-do-giao-tiep/favicon.svg?v=20261203-2"
+	wide
+>
+	<link slot="head" rel="preconnect" href="https://fonts.googleapis.com" />
+	<link slot="head" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Newsreader:wght@400&display=swap" />
+	<div class="communication-map">
+<script is:inline>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <header>
-<a class="home-link" href="/">← Về trang chủ Trúc Chí Lập Thân</a><div class="brand-line"><svg class="brand-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="1" y="1" width="46" height="46" stroke="currentColor" stroke-width="2"/><path d="M8 12h23v15H19l-6 6v-6H8zM23 31h10l6 6V19h-5" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M13 18h13M13 22h9" stroke="currentColor" stroke-width="2"/></svg><div><div class="eyebrow">Tư Mã Đại Nhân · Bản tra cứu thực hành</div><h1>Bản đồ giao tiếp</h1></div></div>
+<div class="brand-line"><svg class="brand-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="1" y="1" width="46" height="46" stroke="currentColor" stroke-width="2"/><path d="M8 12h23v15H19l-6 6v-6H8zM23 31h10l6 6V19h-5" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M13 18h13M13 22h9" stroke="currentColor" stroke-width="2"/></svg><div><div class="eyebrow">Tư Mã Đại Nhân · Bản tra cứu thực hành</div><h1>Bản đồ giao tiếp</h1></div></div>
 <p class="sub">Chọn người, chọn trạng thái của bạn, qua 5 cửa của lời nói → câu nói vừa thật, vừa có lợi, vừa từ tâm.</p>
-<nav id="nav">
+<nav id="nav" aria-label="Mục trong Bản đồ giao tiếp">
 <a href="#tra-cuu" data-v="tra-cuu">Tra cứu</a>
 <a href="#tinh-huong-kho" data-v="tinh-huong-kho">Tình huống khó</a>
 <a href="#cau-hoi" data-v="cau-hoi">Công sở giới luật</a>
@@ -105,7 +26,7 @@ h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:400}h1{font-size:clamp
 <a href="#tong-ket" data-v="tong-ket">Tổng kết</a>
 </nav>
 </header>
-<main>
+<div class="map-content">
 <section id="tra-cuu">
 <div class="gates" id="gates"></div>
 <div class="grid">
@@ -176,8 +97,9 @@ h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:400}h1{font-size:clamp
 <textarea id="io" placeholder="Dán bản sao lưu vào đây rồi bấm Nhập"></textarea>
 <p><button class="btn" id="imp">Nhập</button> <span id="msg" class="note"></span></p>
 </section>
-</main>
-<script>
+</div>
+	</div>
+<script is:inline>
 // Bản đồ Giao tiếp — dữ liệu nội dung v2
 // Tình huống: [tên, ý định tốt nhất, họ kỳ vọng, khi nào, nói thế nào, nếu họ phản ứng xấu, tránh]
 window.D={
@@ -336,7 +258,7 @@ TT:[['1 · Vợ, con','Kết nối, an toàn cảm xúc','Rất cao, tích lũy 
 };
 
 </script>
-<script>
+<script is:inline>
 {
 const {P,T,DIL,Q,QAVOID,NV,LAWS,TT,GATES}=window.D;
 const $=s=>document.querySelector(s);
@@ -446,11 +368,10 @@ const hs=new Set(sits.map(x=>x.ts));for(const x of (Array.isArray(a.sits)?a.sits
 const hd=new Set(dils.map(x=>x.ts));for(const x of (Array.isArray(a.dils)?a.dils:[]))if(x&&x.ts&&!hd.has(x.ts))dils.push({ts:x.ts,t:String(x.t||''),p:(Array.isArray(x.p)?x.p:[]).map(y=>[String(y?.[0]??''),String(y?.[1]??'')]),c:String(x.c||''),o:[0,1,2].map(i=>[0,1,2].map(j=>String(x.o?.[i]?.[j]??''))),bi:[0,1,2].includes(x.bi)?x.bi:2,b:String(x.b||''),w:String(x.w||'')})}
 save();all();res();dilRender();$('#msg').textContent=`Đã nhập ${k} sự cố.`}catch(e){$('#msg').textContent='Dữ liệu không hợp lệ. Hãy dán đúng nội dung từ nút Sao chép bản sao lưu.'}});
 const views=['tra-cuu','tinh-huong-kho','cau-hoi','phan-ung','nen-tang','nhat-ky','tong-ket'];
-function view(){const v=location.hash.slice(1);const cur=views.includes(v)?v:'tra-cuu';document.querySelectorAll('main>section').forEach(s=>s.classList.toggle('on',s.id===cur));document.querySelectorAll('#nav a').forEach(a=>{a.classList.toggle('on',a.dataset.v===cur);if(a.dataset.v===cur)a.scrollIntoView({block:'nearest',inline:'nearest'})});if(cur==='tong-ket')sum()}
+function view(){const v=location.hash.slice(1);const cur=views.includes(v)?v:'tra-cuu';document.querySelectorAll('.map-content > section').forEach(s=>s.classList.toggle('on',s.id===cur));document.querySelectorAll('#nav a').forEach(a=>{a.classList.toggle('on',a.dataset.v===cur);if(a.dataset.v===cur)a.scrollIntoView({block:'nearest',inline:'nearest'})});if(cur==='tong-ket')sum()}
 window.addEventListener('hashchange',view);
 $('#fd').value=today();
 chips();res();all();view();
 }
 </script>
-</body>
-</html>
+</BaseLayout>
