@@ -1,0 +1,76 @@
+---
+import './dashboard.css';
+---
+
+<life-dashboard class="life-dashboard">
+  <noscript><p>Bật JavaScript để sử dụng bảng công việc.</p></noscript>
+  <div data-life-board hidden>
+  <div class="head">
+    <div><h1>Quản trị cuộc đời</h1><p>Theo dõi mục tiêu và công việc trong chín lĩnh vực.</p></div>
+    <div class="acts">
+      <button class="btn" id="bExp">Sao lưu JSON</button>
+      <button class="btn" id="bImp">Khôi phục</button>
+      <button class="btn pri" id="bAdd">+ Thêm việc</button>
+    </div>
+  </div>
+  <div class="notice">Dữ liệu được lưu trong trình duyệt này. Dùng bản sao JSON để chuyển dữ liệu sang thiết bị khác.</div>
+  <p class="state-message" id="stateMessage" role="status" hidden></p>
+  <section class="kpi" id="kpi" aria-label="Tổng quan"></section>
+
+  <section class="doms" id="doms" aria-label="9 lĩnh vực"></section>
+
+  <section class="tools">
+    <input id="q" type="search" placeholder="Tìm theo từ khóa…" aria-label="Tìm kiếm">
+    <select id="fD" aria-label="Lĩnh vực"></select>
+    <select id="fS" aria-label="Trạng thái"></select>
+    <select id="fP" aria-label="Mức ưu tiên"></select>
+    <select id="sO" aria-label="Sắp xếp">
+      <option value="pri">Sắp xếp: Ưu tiên</option><option value="due">Hạn gần nhất</option><option value="upd">Mới cập nhật</option><option value="imp">Impact cao nhất</option><option value="az">Tên A–Z</option>
+    </select>
+  </section>
+  <div class="tabs" role="group" aria-label="Góc nhìn ưu tiên" id="tabs">
+    <button data-v="list">Danh sách</button><button data-v="eis">Eisenhower</button><button data-v="ie">Impact – Effort</button><button data-v="mo">MoSCoW</button><button data-v="gtd">GTD</button>
+  </div>
+
+  <section id="view"></section>
+</div>
+
+<dialog id="dF" aria-labelledby="fTitle"><form class="dlg" id="fm">
+  <h2 id="fTitle">Thêm việc</h2>
+  <div class="fg">
+    <label class="full">Tên<input name="title" required maxlength="160" autofocus></label>
+    <label>Loại<select name="type"><option value="task">Công việc</option><option value="goal">Mục tiêu</option></select></label>
+    <label>Lĩnh vực<select name="domain" id="iD"></select></label>
+    <label class="full" id="lPar">Thuộc mục tiêu<select name="parent" id="iP"></select></label>
+    <label>Trạng thái<select name="status" id="iS"></select></label>
+    <label>Hạn chót<input type="date" name="due"></label>
+    <label>Impact (1–5)<input type="number" name="impact" min="1" max="5" value="3" required><span class="hint">Mức tác động đến cuộc đời</span></label>
+    <label>Effort (1–5)<input type="number" name="effort" min="1" max="5" value="3" required><span class="hint">Công sức cần bỏ ra</span></label>
+    <label>MoSCoW<select name="moscow"><option value="M">Must have</option><option value="S" selected>Should have</option><option value="C">Could have</option><option value="W">Won't have</option></select></label>
+    <label>Hành động tiếp theo theo GTD
+      <select name="readiness">
+        <option value="next">Việc có thể làm tiếp</option>
+        <option value="waiting">Đang chờ</option>
+        <option value="project">Cần chia nhỏ</option>
+        <option value="someday">Có thể làm sau</option>
+      </select>
+    </label>
+    <div class="derived" id="dv"></div>
+    <label class="full">Ghi chú<textarea name="note" maxlength="2000"></textarea></label>
+  </div>
+  <div class="dfoot"><button type="button" class="btn del l" id="fDel">Xóa</button><button type="button" class="btn" id="fCancel">Hủy</button><button class="btn pri">Lưu</button></div>
+</form></dialog>
+
+<dialog id="dIO" aria-labelledby="ioH"><div class="dlg">
+  <h2 id="ioH">Sao lưu</h2>
+  <p class="hint" id="ioHint"></p>
+  <textarea aria-label="Dữ liệu sao lưu JSON" id="ioTxt" spellcheck="false"></textarea>
+  <div class="dfoot" id="ioFoot"></div>
+</div></dialog>
+
+<div class="toast" id="toast"><span id="tMsg" role="status"></span><button id="tUndo">Hoàn tác</button></div>
+</life-dashboard>
+
+<script>
+  import './board';
+</script>

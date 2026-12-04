@@ -1,3 +1,6 @@
 # Cloudflare Pages headers. The brand page is internal: keep it out of search results.
 /branding/*
   X-Robots-Tag: noindex, nofollow, noarchive
+
+/quan-tri-cuoc-doi/
+  X-Robots-Tag: noindex, nofollow, noarchive
